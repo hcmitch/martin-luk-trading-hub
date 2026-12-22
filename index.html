@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Martin Luk × Qullamaggie 交易實戰中心</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">ML</div>
+        <div>
+          <h1 class="brand-title">動能交易中心</h1>
+          <p class="brand-sub">Martin Luk × Qullamaggie</p>
+        </div>
+      </div>
+
+      <!-- Compact Clock Bar -->
+      <div class="clock-widget">
+        <div class="clock-header">
+          <span class="clock-label">HKT / ET</span>
+          <span class="status-pill" id="marketStatusPill">--</span>
+        </div>
+        <div class="clock-grid">
+          <div class="clock-box">
+            <span class="tz-tag">香港</span>
+            <strong class="mono clock-val" id="hktClock">--:--</strong>
+          </div>
+          <div class="clock-box">
+            <span class="tz-tag">美東</span>
+            <strong class="mono clock-val" id="etClock">--:--</strong>
+          </div>
+        </div>
+        <div class="clock-sub" id="routineHint"></div>
+      </div>
+
+      <!-- Unified Minimal Navigation -->
+      <nav class="nav-menu" id="navMenu">
+        <div class="nav-section-label">每日雷達</div>
+        <button class="nav-item active" data-tab="watchlist">
+          <span>今日 Watchlist</span>
+          <span class="nav-tag" id="navWatchlistCount">--</span>
+        </button>
+        <button class="nav-item" data-tab="themes">
+          <span>熱炒板塊 &amp; 概念</span>
+          <span class="nav-tag" id="navThemesCount">14</span>
+        </button>
+        <button class="nav-item" data-tab="performance">
+          <span>績效追蹤 Tracker</span>
+          <span class="nav-tag" id="navHistoryCount">--</span>
+        </button>
+        <button class="nav-item" data-tab="journal">
+          <span>個人實戰筆記</span>
+          <span class="nav-tag" id="navJournalCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="automation">
+          <span>手機部署 &amp; 排程</span>
+          <span class="nav-tag">5G</span>
+        </button>
+
+        <div class="nav-section-label" style="margin-top:12px;">學習學院</div>
+        <button class="nav-item" data-tab="overview">
+          <span>系統總覽</span>
+        </button>
+        <button class="nav-item" data-tab="lessons">
+          <span>10 大圖解課程</span>
+          <span class="nav-tag">M0–M9</span>
+        </button>
+        <button class="nav-item" data-tab="atlas">
+          <span>5 大形態圖鑑</span>
+        </button>
+        <button class="nav-item" data-tab="calculator">
+          <span>倉位 &amp; 期望值計算</span>
+        </button>
+        <button class="nav-item" data-tab="routine">
+          <span>作息 &amp; 10 項檢核表</span>
+        </button>
+        <button class="nav-item" data-tab="quiz">
+          <span>睇圖測驗 &amp; 8 週路線</span>
+        </button>
+      </nav>
+
+      <!-- Slim Learning Progress -->
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>課程進度</span>
+          <strong class="mono" id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="completedLessonsText">已完成 0 / 10 單元</span>
+          <span id="quizScoreBadge">未測驗</span>
+        </div>
+      </div>
+
+      <!-- Quiet Footer -->
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm" id="btnResetProgress" style="width:100%;">重設學習進度</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      <span class="mobile-title">動能交易中心</span>
+      <span class="status-pill" id="mobileStatusPill">--</span>
+    </header>
+
+    <!-- Mobile Overlay Backdrop -->
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+    <!-- Main Content Viewport -->
+    <main class="main-content">
+      <!-- Quiet Market Regime Strip -->
+      <div class="regime-banner" id="regimeBar"></div>
+
+      <!-- 5 Radar Views -->
+      <section id="view-watchlist" class="view active"></section>
+      <section id="view-themes" class="view"></section>
+      <section id="view-performance" class="view"></section>
+      <section id="view-journal" class="view"></section>
+      <section id="view-automation" class="view"></section>
+
+      <!-- 6 Academy Views -->
+      <section id="view-overview" class="view"></section>
+      <section id="view-lessons" class="view"></section>
+      <section id="view-atlas" class="view"></section>
+      <section id="view-calculator" class="view"></section>
+      <section id="view-routine" class="view"></section>
+      <section id="view-quiz" class="view"></section>
+    </main>
+  </div>
+
+  <script src="data/watchlist-data.js"></script>
+  <script src="js/radar-charts.js"></script>
+  <script src="js/academy-charts.js"></script>
+  <script src="js/academy-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

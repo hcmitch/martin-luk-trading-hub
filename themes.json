@@ -1,0 +1,100 @@
+[
+  {
+    "id": "memory_storage",
+    "category": "科技 / 硬件子板塊",
+    "name": "💾 儲存與記憶體 (Memory & Storage)",
+    "desc": "AI 數據中心 HBM 高頻寬記憶體、企業級 SSD 與快閃儲存（Martin 2026 高度關注族群）",
+    "tickers": ["MU", "WDC", "STX", "SNDK", "PSTG", "NTAP", "SMCI", "DELL"]
+  },
+  {
+    "id": "optical_net",
+    "category": "科技 / AI 基建子板塊",
+    "name": "🔦 光通訊與高速互連 (Optical & Networking)",
+    "desc": "AI 算力集群必備光模組、光纖與高速交換機（Corning / Coherent / Arista 等）",
+    "tickers": ["COHR", "LITE", "AAOI", "GLW", "FN", "ANET", "CRDO", "ALAB", "CLS", "CIEN"]
+  },
+  {
+    "id": "ai_semis",
+    "category": "科技 / 核心板塊",
+    "name": "🧠 AI 晶片與半導體設備 (AI Semis & Equip)",
+    "desc": "GPU、ASIC 客製化晶片、晶圓代工及上游半導體設備龍頭",
+    "tickers": ["NVDA", "AVGO", "AMD", "TSM", "ARM", "MRVL", "ASML", "KLAC", "LRCX", "AMAT", "MPWR", "CAMT", "ONTO"]
+  },
+  {
+    "id": "cyber_ai_soft",
+    "category": "科技 / 軟件子板塊",
+    "name": "🛡️ 網絡安全與 AI 軟件 (Cyber & AI SaaS)",
+    "desc": "企業級 AI 平台、雲端監控與資安龍頭（高毛利成長股集中地）",
+    "tickers": ["PLTR", "APP", "CRWD", "PANW", "NET", "ZS", "FTNT", "DDOG", "SNOW", "MDB", "GTLB", "IOT", "DUOL", "DOCU"]
+  },
+  {
+    "id": "power_nuclear",
+    "category": "能源 / AI 電力概念",
+    "name": "⚡ AI 電力、核電與鈾礦 (Nuclear & Power)",
+    "desc": "AI 數據中心耗電剛需帶動嘅核電、電網基建與鈾礦概念",
+    "tickers": ["VST", "CEG", "GEV", "OKLO", "SMR", "CCJ", "LEU", "UEC", "NXE", "FIX", "PWR", "ETN", "VRT", "TLN"]
+  },
+  {
+    "id": "quantum_space",
+    "category": "前沿科技概念",
+    "name": "🚀 量子計算、太空與無人機 (Quantum / Space / Drone)",
+    "desc": "高 Beta 爆發型前沿題材，牛市升勢極猛、轉弱時亦跌得最快",
+    "tickers": ["IONQ", "RGTI", "QBTS", "QUBT", "RKLB", "ASTS", "LUNR", "RDW", "AVAV", "KTOS", "ACHR", "JOBY", "AXON"]
+  },
+  {
+    "id": "crypto_fintech",
+    "category": "金融科技概念",
+    "name": "₿ 加密貨幣概念與金融科技 (Crypto & Fintech)",
+    "desc": "比特幣代理股、AI 算力轉型礦企及高成長數碼金融平台",
+    "tickers": ["COIN", "MSTR", "HOOD", "IREN", "CLSK", "WULF", "CIFR", "MARA", "RIOT", "HUT", "SOFI", "AFRM", "NU", "UPST", "TOST", "FUTU"]
+  },
+  {
+    "id": "gold_silver_metals",
+    "category": "大宗商品 / 資源",
+    "name": "🪙 黃金、白銀與銅稀土 (Precious Metals & Copper)",
+    "desc": "避險與通脹主題（Martin 2026 年 1 月曾重點關注金銀拋物線行情）",
+    "tickers": ["GLD", "SLV", "GDX", "NEM", "AEM", "PAAS", "AG", "HL", "FCX", "SCCO", "MP"]
+  },
+  {
+    "id": "mega_internet",
+    "category": "科技 / 互聯網巨頭",
+    "name": "🌐 互聯網巨頭與消費平台 (Big Tech & Platforms)",
+    "desc": "大市值流動性核心、電商及社交廣告平台",
+    "tickers": ["META", "GOOGL", "AMZN", "MSFT", "ORCL", "NFLX", "SPOT", "SHOP", "MELI", "SE", "RDDT", "RBLX", "UBER", "DASH"]
+  },
+  {
+    "id": "ev_robotics",
+    "category": "工業 / 電動車與機械人",
+    "name": "🤖 電動車、自駕與機械人 (EV & Robotics)",
+    "desc": "電動車、自動駕駛與倉儲/人形機械人概念股",
+    "tickers": ["TSLA", "RIVN", "XPEV", "LI", "NIO", "SYM", "SERV", "RR", "CVNA"]
+  },
+  {
+    "id": "biotech_medtech",
+    "category": "醫療 / 生技板塊",
+    "name": "🧬 醫療科技與創新藥 (Biotech & MedTech)",
+    "desc": "GLP-1 減肥藥、精準醫療、AI 診斷與手術機械人",
+    "tickers": ["LLY", "NVO", "HIMS", "TMDX", "ISRG", "TEM", "VKTX", "ALNY", "INSM", "PCVX", "RXRX"]
+  },
+  {
+    "id": "consumer_growth",
+    "category": "消費 / 品牌成長股",
+    "name": "👟 高成長消費與餐飲品牌 (Consumer Growth)",
+    "desc": "連鎖擴張型餐飲、運動潮流品牌與博彩娛樂",
+    "tickers": ["CAVA", "BROS", "CELH", "ELF", "ONON", "DECK", "BIRK", "LULU", "DKNG", "FLUT", "ABNB"]
+  },
+  {
+    "id": "clean_solar",
+    "category": "能源 / 清潔能源",
+    "name": "☀️ 太陽能與儲能 (Solar & Clean Energy)",
+    "desc": "太陽能組件、追蹤支架與分散式儲能板塊",
+    "tickers": ["FSLR", "ENPH", "NXT", "EME", "MOD", "NRG"]
+  },
+  {
+    "id": "sector_etfs",
+    "category": "宏觀大板塊 ETF",
+    "name": "🏛️ 美股 10 大板塊基準 ETF (Macro Sector ETFs)",
+    "desc": "一覽美股宏觀資金流向：半導體(SMH)、科技(XLK)、軟件(IGV)、金融(XLF)、工業(XLI)、能源(XLE)、醫療(XLV)、生技(XBI)",
+    "tickers": ["SMH", "XLK", "IGV", "CIBR", "URA", "XLF", "XLI", "XLE", "XLV", "XBI"]
+  }
+]

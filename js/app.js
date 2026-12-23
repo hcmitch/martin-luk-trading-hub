@@ -70,7 +70,11 @@
     sortBy: "score",
     selectedSymbol: null,
     themeMetric: "r5d",
+    themeLookupQuery: "",
     selectedThemeId: null,
+    rrgMode: "sectors",
+    rrgTrailDays: 3,
+    rrgHighlight: null,
     perfStrat: "ALL",
     perfStatus: "ALL",
     perfSearch: "",
@@ -650,8 +654,31 @@
     const mInfo = metricMap[radar.themeMetric] || metricMap.r5d;
 
     const sortedThemes = [...themes].sort((a, b) => Number(b[radar.themeMetric] || 0) - Number(a[radar.themeMetric] || 0));
-    if (!radar.selectedThemeId || !sortedThemes.some((t) => t.id === radar.selectedThemeId)) {
-      radar.selectedThemeId = sortedThemes[0].id;
+    const q = (radar.themeLookupQuery || "").trim().toLowerCase();
+
+    // Bidirectional Lookup:
+    // 1) Find matching stocks across all themes by ticker or company name
+    const matchedStockEntries = [];
+    if (q.length > 0) {
+      sortedThemes.forEach((t) => {
+        (t.members || []).forEach((m) => {
+          if (m.symbol.toLowerCase().includes(q) || (m.name || "").toLowerCase().includes(q)) {
+            matchedStockEntries.push({ stock: m, theme: t });
+          }
+        });
+      });
+    }
+
+    // 2) Filter themes matching theme name, category, desc, OR containing matching ticker
+    const visibleThemes = q.length === 0
+      ? sortedThemes
+      : sortedThemes.filter((t) => {
+          if ((t.name || "").toLowerCase().includes(q) || (t.category || "").toLowerCase().includes(q) || (t.desc || "").toLowerCase().includes(q)) return true;
+          return (t.members || []).some((m) => m.symbol.toLowerCase().includes(q) || (m.name || "").toLowerCase().includes(q));
+        });
+
+    if (!radar.selectedThemeId || !visibleThemes.some((t) => t.id === radar.selectedThemeId)) {
+      radar.selectedThemeId = visibleThemes.length > 0 ? visibleThemes[0].id : sortedThemes[0].id;
     }
     const selTheme = sortedThemes.find((t) => t.id === radar.selectedThemeId) || sortedThemes[0];
 
@@ -662,7 +689,63 @@
       return "b-ep";
     };
 
-    const cardsHtml = sortedThemes
+    // Reverse Stock Lookup Banner (when user searches a ticker like MU / NVDA / ANET)
+    const reverseLookupHtml = q.length > 0 && matchedStockEntries.length > 0
+      ? `
+        <div class="card" style="margin-bottom:16px;border-color:var(--border-strong);">
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">股票反查結果：「${radar.themeLookupQuery.toUpperCase()}」所屬板塊與概念（共 ${matchedStockEntries.length} 項匹配）</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${matchedStockEntries.slice(0, 8).map(({ stock, theme }) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg-input);padding:9px 12px;border-radius:8px;border:1px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+                  <strong class="mono" style="font-size:0.95rem;">${stock.symbol}</strong>
+                  <span class="text-muted" style="font-size:0.76rem;">${stock.name || ""}</span>
+                  <span class="badge b-muted">${theme.category}</span>
+                  <button class="btn btn-secondary btn-sm" data-tcard="${theme.id}">${theme.name}（查看同業）</button>
+                </div>
+                <div class="mono" style="font-size:0.78rem;display:flex;gap:10px;align-items:center;">
+                  <span>$${stock.close}</span>
+                  <span class="${stock.r5d >= 0 ? "text-emerald" : "text-crimson"}">5D ${stock.r5d >= 0 ? "+" : ""}${stock.r5d}%</span>
+                  <span class="${stock.r1m >= 0 ? "text-emerald" : "text-crimson"}">1M ${stock.r1m >= 0 ? "+" : ""}${stock.r1m}%</span>
+                  <span>RS ${stock.rs}</span>
+                  <a class="btn btn-ghost btn-sm" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(stock.symbol)}" target="_blank">TV ↗</a>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `
+      : "";
+
+    // Complete All-Themes Directory Table (shows EVERY theme + performance + all constituent tickers)
+    const directoryRowsHtml = visibleThemes
+      .map((t) => {
+        const isSel = t.id === selTheme.id;
+        const tickerPills = (t.members || [])
+          .map((m) => {
+            const hi = q && m.symbol.toLowerCase().includes(q);
+            const col = m.inWl ? "var(--emerald)" : hi ? "#fff" : "var(--text-secondary)";
+            const bg = m.inWl ? "var(--emerald-soft)" : hi ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.05)";
+            return `<a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(m.symbol)}" target="_blank" title="${m.symbol}: 5D ${m.r5d >= 0 ? "+" : ""}${m.r5d}% | 1M ${m.r1m >= 0 ? "+" : ""}${m.r1m}% | RS ${m.rs}" class="mono" style="display:inline-block;padding:2px 6px;margin:2px 3px 2px 0;border-radius:5px;font-size:0.72rem;font-weight:600;text-decoration:none;color:${col};background:${bg};">${m.symbol}${m.inWl ? "★" : ""}</a>`;
+          })
+          .join("");
+        return `
+          <tr class="${isSel ? "selected" : ""}" data-tcard="${t.id}">
+            <td>
+              <div style="font-weight:700;font-size:0.86rem;">${t.name}</div>
+              <div style="font-size:0.7rem;color:var(--text-muted);">${t.category} · 企穩21E ${t.pctAbove21}%</div>
+            </td>
+            <td class="mono ${t.r1d >= 0 ? "text-emerald" : "text-crimson"}">${t.r1d >= 0 ? "+" : ""}${t.r1d}%</td>
+            <td class="mono ${t.r5d >= 0 ? "text-emerald" : "text-crimson"}" style="font-weight:700;">${t.r5d >= 0 ? "+" : ""}${t.r5d}%</td>
+            <td class="mono ${t.r1m >= 0 ? "text-emerald" : "text-crimson"}" style="font-weight:700;">${t.r1m >= 0 ? "+" : ""}${t.r1m}%</td>
+            <td class="mono ${t.r3m >= 0 ? "text-emerald" : "text-crimson"}">${t.r3m >= 0 ? "+" : ""}${t.r3m}%</td>
+            <td style="max-width:390px;">${tickerPills}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    const cardsHtml = visibleThemes
       .map((t) => {
         const isSel = t.id === selTheme.id;
         const val = Number(t[radar.themeMetric] || 0);
@@ -727,22 +810,106 @@
     el.innerHTML = `
       <div class="section-header">
         <div>
-          <h2 class="section-title">🔥 熱炒板塊、子板塊 &amp; 概念輪動雷達（${DB.marketDate}）</h2>
-          <p class="section-sub">一眼睇穿大資金流向邊個概念（儲存、光通訊、AI晶片、核電、量子、金銀等）· 點擊任何板塊即睇龍頭股！</p>
+          <h2 class="section-title">熱炒板塊、子板塊 &amp; 概念雙向查詢工具（${DB.marketDate}）</h2>
+          <p class="section-sub">輸入概念（如「儲存」「光通訊」「核電」）睇成分股，或輸入股票代號（如 <code>MU</code>、<code>ANET</code>）反查所屬概念與同業</p>
         </div>
         <div class="pill-group">
-          <button class="filter-pill ${radar.themeMetric === "r1d" ? "active" : ""}" data-tm="r1d">今日 1D</button>
-          <button class="filter-pill ${radar.themeMetric === "r5d" ? "active" : ""}" data-tm="r5d">🔥 近 5 日 (1週輪動)</button>
-          <button class="filter-pill ${radar.themeMetric === "r1m" ? "active" : ""}" data-tm="r1m">近 1 個月 (1M)</button>
-          <button class="filter-pill ${radar.themeMetric === "r3m" ? "active" : ""}" data-tm="r3m">近 3 個月 (3M)</button>
+          <button class="filter-pill ${radar.themeMetric === "r1d" ? "active" : ""}" data-tm="r1d">1D</button>
+          <button class="filter-pill ${radar.themeMetric === "r5d" ? "active" : ""}" data-tm="r5d">5D (1週)</button>
+          <button class="filter-pill ${radar.themeMetric === "r1m" ? "active" : ""}" data-tm="r1m">1M</button>
+          <button class="filter-pill ${radar.themeMetric === "r3m" ? "active" : ""}" data-tm="r3m">3M</button>
+        </div>
+      </div>
+
+      <!-- Bidirectional Lookup Search Bar -->
+      <div class="card" style="margin-bottom:16px;padding:13px 16px;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input class="input-box" id="themeLookupInput" value="${radar.themeLookupQuery}" placeholder="雙向查詢：輸入概念名（儲存 / 光通訊 / 晶片 / 核電 / 金銀）或股票代號（MU / NVDA / PLTR）..." style="flex:1;min-width:260px;" />
+          ${q ? `<button class="btn btn-ghost btn-sm" id="btnClearThemeLookup">清除搜尋</button>` : ""}
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="filter-pill" data-qchip="儲存">儲存</button>
+            <button class="filter-pill" data-qchip="光通訊">光通訊</button>
+            <button class="filter-pill" data-qchip="AI">AI</button>
+            <button class="filter-pill" data-qchip="核電">核電</button>
+            <button class="filter-pill" data-qchip="量子">量子</button>
+            <button class="filter-pill" data-qchip="黃金">黃金</button>
+          </div>
+        </div>
+      </div>
+
+      ${reverseLookupHtml}
+
+      <!-- Relative Rotation Graph (RRG — 板塊輪動圖 · 3-Trading-Day Trail) -->
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:1rem;font-weight:800;">Relative Rotation Graph — 板塊輪動圖 (vs SPY · 過去 ${radar.rrgTrailDays} 個交易日軌跡)</h3>
+            <p class="text-muted" style="font-size:0.76rem;">順時針輪動規律：<strong>Improving 轉強</strong> → <strong>Leading 領先</strong> → <strong>Weakening 轉弱</strong> → <strong>Lagging 落後</strong> · 點擊圖例或箭頭可單獨聚焦追蹤！</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button class="filter-pill ${radar.rrgMode === "sectors" ? "active" : ""}" data-rrgm="sectors">19 大板塊 ETF</button>
+            <button class="filter-pill ${radar.rrgMode === "themes" ? "active" : ""}" data-rrgm="themes">14 大熱炒概念</button>
+            <button class="filter-pill ${radar.rrgTrailDays === 3 ? "active" : ""}" data-rrgd="3">3 日軌跡</button>
+            <button class="filter-pill ${radar.rrgTrailDays === 5 ? "active" : ""}" data-rrgd="5">5 日軌跡</button>
+            ${radar.rrgHighlight ? `<button class="btn btn-ghost btn-sm" id="btnClearRrgHi">顯示全部</button>` : ""}
+          </div>
+        </div>
+
+        <div id="rrgHoverInfo" style="font-size:0.76rem;color:var(--text-secondary);background:var(--bg-input);padding:7px 11px;border-radius:7px;border:1px solid var(--border);margin-bottom:10px;min-height:32px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <span>將滑鼠移至任何板塊箭頭，或點擊下方圖例單獨聚焦該板塊過去 ${radar.rrgTrailDays} 日移動方向。</span>
+        </div>
+
+        <div id="rrgChartSvg"></div>
+
+        <!-- Clean Multi-Column Clickable Legend -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:5px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+          ${((DB && DB.rrg ? (radar.rrgMode === "themes" ? DB.rrg.themes : DB.rrg.sectors) : []) || [])
+            .map((it) => {
+              const active = radar.rrgHighlight === it.symbol;
+              return `
+                <button data-rrgleg="${it.symbol}" style="display:flex;align-items:center;gap:7px;background:${active ? "rgba(255,255,255,0.09)" : "transparent"};border:none;border-radius:6px;padding:4px 6px;cursor:pointer;text-align:left;color:${active ? "#fff" : "var(--text-secondary)"};font-family:inherit;font-size:0.74rem;">
+                  <span style="width:12px;height:3px;border-radius:2px;background:${it.color};flex-shrink:0;"></span>
+                  <strong class="mono" style="color:var(--text-primary);">${it.symbol}</strong>
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.label}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <!-- Complete Directory Lookup Table (All Sectors/Sub-Sectors/Concepts + Performance + All Stocks) -->
+      <div class="card" style="margin-bottom:16px;padding:0;overflow:hidden;">
+        <div style="padding:14px 18px 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);">
+          <div>
+            <h3 style="font-size:0.95rem;font-weight:800;">全部板塊 / 子板塊 / 概念一覽目錄（共 ${visibleThemes.length} 組 · 點擊任何一行展開詳細數據）</h3>
+            <p class="text-muted" style="font-size:0.75rem;">綠色帶 ★ 代號 = 今日已入選 Watchlist；點擊任何美股代號可直接打開 TradingView</p>
+          </div>
+        </div>
+        <div class="table-wrap" style="border:none;border-radius:0;">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>板塊 / 子板塊 / 概念</th>
+                <th>1D</th>
+                <th>5D</th>
+                <th>1M</th>
+                <th>3M</th>
+                <th>成分美股（點擊直開 TradingView）</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${directoryRowsHtml || `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted);">找不到符合「${radar.themeLookupQuery}」嘅板塊或股票。</td></tr>`}
+            </tbody>
+          </table>
         </div>
       </div>
 
       <!-- Bar Chart comparing all 14 themes vs SPY -->
       <div class="card" style="margin-bottom:16px;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="font-size:0.96rem;font-weight:900;">📊 全市場 14 大板塊 / 概念強弱排行（${mInfo.label} · 綠色 = 跑贏大市 SPY）</h3>
-          <span style="font-size:0.74rem;color:var(--text-muted);">直接點擊條狀圖或下方卡片，即可展開該板塊內所有領先股！</span>
+          <h3 style="font-size:0.94rem;font-weight:800;">14 大板塊強弱視覺對比（${mInfo.label} · 綠色 = 跑贏 SPY）</h3>
+          <span style="font-size:0.73rem;color:var(--text-muted);">點擊條狀圖切換下方成分股詳表</span>
         </div>
         <div id="themeBarChartSvg"></div>
       </div>
@@ -827,10 +994,76 @@
       </div>
     `;
 
+    // Render RRG Chart
+    const rrgItems = (DB && DB.rrg) ? (radar.rrgMode === "themes" ? DB.rrg.themes : DB.rrg.sectors) : [];
+    window.RadarCharts.renderRRGChart(
+      rrgItems,
+      {
+        trailDays: radar.rrgTrailDays,
+        highlightSym: radar.rrgHighlight,
+        onSelect: (sym) => {
+          radar.rrgHighlight = radar.rrgHighlight === sym ? null : sym;
+          if (radar.rrgMode === "themes") {
+            const matchTheme = (rrgItems || []).find((x) => x.symbol === sym);
+            if (matchTheme && matchTheme.id) radar.selectedThemeId = matchTheme.id;
+          }
+          renderThemes();
+        }
+      },
+      "rrgChartSvg",
+      "rrgHoverInfo"
+    );
+
+    el.querySelectorAll("[data-rrgm]").forEach((b) => b.addEventListener("click", () => {
+      radar.rrgMode = b.dataset.rrgm;
+      radar.rrgHighlight = null;
+      renderThemes();
+    }));
+    el.querySelectorAll("[data-rrgd]").forEach((b) => b.addEventListener("click", () => {
+      radar.rrgTrailDays = parseInt(b.dataset.rrgd, 10);
+      renderThemes();
+    }));
+    el.querySelectorAll("[data-rrgleg]").forEach((b) => b.addEventListener("click", () => {
+      const sym = b.dataset.rrgleg;
+      radar.rrgHighlight = radar.rrgHighlight === sym ? null : sym;
+      if (radar.rrgMode === "themes") {
+        const matchTheme = (rrgItems || []).find((x) => x.symbol === sym);
+        if (matchTheme && matchTheme.id) radar.selectedThemeId = matchTheme.id;
+      }
+      renderThemes();
+    }));
+    const clrRrgBtn = document.getElementById("btnClearRrgHi");
+    if (clrRrgBtn) clrRrgBtn.addEventListener("click", () => { radar.rrgHighlight = null; renderThemes(); });
+
     window.RadarCharts.renderThemeBarChart(sortedThemes, radar.themeMetric, mInfo.spyVal, "themeBarChartSvg", (tid) => {
       radar.selectedThemeId = tid;
       renderThemes();
       document.getElementById("themeDrillPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    const lookupInp = document.getElementById("themeLookupInput");
+    if (lookupInp) {
+      lookupInp.addEventListener("input", () => {
+        radar.themeLookupQuery = lookupInp.value;
+        renderThemes();
+        const inp2 = document.getElementById("themeLookupInput");
+        if (inp2) { inp2.focus(); inp2.setSelectionRange(inp2.value.length, inp2.value.length); }
+      });
+    }
+
+    const clrBtn = document.getElementById("btnClearThemeLookup");
+    if (clrBtn) {
+      clrBtn.addEventListener("click", () => {
+        radar.themeLookupQuery = "";
+        renderThemes();
+      });
+    }
+
+    el.querySelectorAll("[data-qchip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        radar.themeLookupQuery = btn.dataset.qchip;
+        renderThemes();
+      });
     });
 
     el.querySelectorAll("[data-tm]").forEach((b) => b.addEventListener("click", () => {
@@ -838,7 +1071,8 @@
       renderThemes();
     }));
 
-    el.querySelectorAll("[data-tcard]").forEach((card) => card.addEventListener("click", () => {
+    el.querySelectorAll("[data-tcard]").forEach((card) => card.addEventListener("click", (e) => {
+      if (e.target && e.target.tagName === "A") return;
       radar.selectedThemeId = card.dataset.tcard;
       renderThemes();
       document.getElementById("themeDrillPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });

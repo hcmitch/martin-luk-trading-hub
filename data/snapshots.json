@@ -897,6 +897,17 @@
                           "stopPct":  3.35
                       },
                       {
+                          "symbol":  "NET",
+                          "name":  "Cloudflare, Inc.",
+                          "strategy":  "QULLA_BREAKOUT",
+                          "side":  "LONG",
+                          "score":  89,
+                          "close":  398,
+                          "entry":  398.4,
+                          "stop":  376.72,
+                          "stopPct":  5.44
+                      },
+                      {
                           "symbol":  "CRWD",
                           "name":  "CrowdStrike Holdings, Inc.",
                           "strategy":  "LUK_PULLBACK",
@@ -930,15 +941,15 @@
                           "stopPct":  2.78
                       },
                       {
-                          "symbol":  "NET",
-                          "name":  "Cloudflare, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
+                          "symbol":  "TMDX",
+                          "name":  "TransMedics Group, Inc.",
+                          "strategy":  "LUK_PULLBACK",
                           "side":  "LONG",
                           "score":  88,
-                          "close":  398,
-                          "entry":  398.4,
-                          "stop":  376.72,
-                          "stopPct":  5.44
+                          "close":  95.54,
+                          "entry":  97.4,
+                          "stop":  92.9,
+                          "stopPct":  4.62
                       },
                       {
                           "symbol":  "RIOT",
@@ -961,17 +972,6 @@
                           "entry":  459.13,
                           "stop":  437.37,
                           "stopPct":  4.74
-                      },
-                      {
-                          "symbol":  "TMDX",
-                          "name":  "TransMedics Group, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  87,
-                          "close":  95.54,
-                          "entry":  97.4,
-                          "stop":  92.9,
-                          "stopPct":  4.62
                       },
                       {
                           "symbol":  "CAVA",

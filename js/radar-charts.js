@@ -285,9 +285,205 @@ window.RadarCharts = (function () {
     }
   }
 
+  /* ---------------------------------------------------------
+     Interactive JdK Relative Rotation Graph (RRG — 板塊輪動圖)
+     Tracks 3-trading-day (or 5-day) movement across 4 quadrants
+     --------------------------------------------------------- */
+  function renderRRGChart(items, opts, containerId, infoId) {
+    const container = document.getElementById(containerId);
+    const infoEl = document.getElementById(infoId);
+    if (!container || !items || items.length === 0) {
+      if (container) container.innerHTML = `<div class="text-muted" style="padding:28px;text-align:center;">暫無板塊輪動圖數據，請先執行 UPDATE_WATCHLIST.bat 更新。</div>`;
+      return;
+    }
+
+    const trailDays = opts.trailDays || 3; // 3-trading-day trail = 4 points (T-3 -> T-2 -> T-1 -> T0)
+    const ptCount = trailDays + 1;
+    const selectedSym = opts.highlightSym || null;
+
+    // Collect coordinates within active trail to auto-scale symmetrically around 100
+    let maxDevX = 6.5, maxDevY = 6.5;
+    const slicedItems = items.map((it) => {
+      const tr = (it.trail || []).slice(-ptCount);
+      tr.forEach((pt) => {
+        maxDevX = Math.max(maxDevX, Math.abs(pt.x - 100) + 1.8);
+        maxDevY = Math.max(maxDevY, Math.abs(pt.y - 100) + 1.8);
+      });
+      return { ...it, activeTrail: tr };
+    });
+
+    const spanX = Math.min(20, Math.ceil(maxDevX / 2.5) * 2.5);
+    const spanY = Math.min(20, Math.ceil(maxDevY / 2.5) * 2.5);
+    const minX = 100 - spanX, maxX = 100 + spanX;
+    const minY = 100 - spanY, maxY = 100 + spanY;
+
+    const w = 860, h = 540;
+    const padL = 56, padR = 26, padT = 26, padB = 44;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    const xAt = (v) => padL + ((v - minX) / (maxX - minX)) * plotW;
+    const yAt = (v) => padT + ((maxY - v) / (maxY - minY)) * plotH;
+    const cx = xAt(100), cy = yAt(100);
+
+    // Quadrant membership lists
+    const qMap = { Improving: [], Leading: [], Weakening: [], Lagging: [] };
+    slicedItems.forEach((it) => {
+      if (qMap[it.quadrant]) qMap[it.quadrant].push(it.symbol);
+    });
+
+    // Grid lines & axis ticks
+    let gridSvg = "";
+    const stepX = spanX <= 10 ? 2.5 : 5;
+    const stepY = spanY <= 10 ? 2.5 : 5;
+    for (let v = minX; v <= maxX + 0.01; v += stepX) {
+      const gx = xAt(v);
+      gridSvg += `<line x1="${gx.toFixed(1)}" y1="${padT}" x2="${gx.toFixed(1)}" y2="${h - padB}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />`;
+      gridSvg += `<text x="${gx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">${v.toFixed(1)}</text>`;
+    }
+    for (let v = minY; v <= maxY + 0.01; v += stepY) {
+      const gy = yAt(v);
+      gridSvg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />`;
+      gridSvg += `<text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">${v.toFixed(1)}</text>`;
+    }
+
+    // Corner Quadrant Summary Boxes
+    function qBox(x, y, titleEn, titleZh, syms, alignRight = false) {
+      const listStr = syms.length ? syms.join(" ") : "—";
+      // Wrap listStr if long
+      const line1 = listStr.length > 34 ? listStr.slice(0, 34) : listStr;
+      const line2 = listStr.length > 34 ? listStr.slice(34, 68) : "";
+      const bw = Math.min(265, Math.max(122, Math.max(line1.length, 12) * 6.8 + 20));
+      const bh = line2 ? 54 : 42;
+      const bx = alignRight ? x - bw : x;
+      const tx = alignRight ? x - 10 : bx + 10;
+      const anchor = alignRight ? "end" : "start";
+      return `
+        <g>
+          <rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="7" fill="rgba(11,13,18,0.78)" stroke="rgba(255,255,255,0.12)" />
+          <text x="${tx.toFixed(1)}" y="${(y + 15).toFixed(1)}" text-anchor="${anchor}" fill="#e2e8f0" font-size="11" font-weight="800" font-family="sans-serif">${titleEn} · ${titleZh}</text>
+          <text x="${tx.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="${anchor}" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">${line1}</text>
+          ${line2 ? `<text x="${tx.toFixed(1)}" y="${(y + 44).toFixed(1)}" text-anchor="${anchor}" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">${line2}</text>` : ""}
+        </g>
+      `;
+    }
+
+    // Build trails & arrow heads
+    let defsSvg = "<defs>";
+    let trailsSvg = "";
+
+    slicedItems.forEach((it, idx) => {
+      const tr = it.activeTrail;
+      if (!tr || tr.length < 2) return;
+      const col = it.color || "#38bdf8";
+      const mid = `rrg-arr-${idx}`;
+      defsSvg += `<marker id="${mid}" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><polygon points="0 0.8, 6.5 3.5, 0 6.2" fill="${col}" /></marker>`;
+
+      const isDim = selectedSym && selectedSym !== it.symbol;
+      const isHi = selectedSym && selectedSym === it.symbol;
+      const op = isDim ? 0.14 : 1;
+      const sw = isHi ? 3.2 : 1.9;
+
+      const pts = tr.map((p) => [xAt(p.x), yAt(p.y)]);
+      const head = pts[pts.length - 1];
+      const prev = pts[pts.length - 2];
+
+      // Draw polyline up to head with arrowhead on last segment
+      const linePts = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      let dotsSvg = "";
+      pts.forEach((pt, pi) => {
+        if (pi < pts.length - 1) {
+          dotsSvg += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${pi === 0 ? 2.2 : 2.8}" fill="${col}" fill-opacity="0.65" />`;
+        }
+      });
+
+      // Slight offset label from head away from previous point to reduce overlap
+      const dx = head[0] - prev[0];
+      const dy = head[1] - prev[1];
+      const lblX = head[0] + (dx >= 0 ? 9 : -9);
+      const lblY = head[1] + (dy >= 0 ? 12 : -7);
+      const anchor = dx >= 0 ? "start" : "end";
+
+      trailsSvg += `
+        <g class="rrg-node" data-sym="${it.symbol}" style="cursor:pointer;opacity:${op};transition:opacity 0.14s ease;">
+          <polyline fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" marker-end="url(#${mid})" />
+          ${dotsSvg}
+          <circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${isHi ? 5.5 : 4.2}" fill="${col}" stroke="#0b0d12" stroke-width="1.3" />
+          <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${col}" font-size="${isHi ? 12 : 10.2}" font-weight="800" font-family="monospace" paint-order="stroke" stroke="#0b0d12" stroke-width="3">${it.symbol}</text>
+        </g>
+      `;
+    });
+    defsSvg += "</defs>";
+
+    container.innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;background:#0c0f15;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+        ${defsSvg}
+        <!-- 4 Soft Tinted Quadrants -->
+        <rect x="${padL}" y="${padT}" width="${(cx - padL).toFixed(1)}" height="${(cy - padT).toFixed(1)}" fill="rgba(59,130,246,0.085)" />
+        <rect x="${cx.toFixed(1)}" y="${padT}" width="${(w - padR - cx).toFixed(1)}" height="${(cy - padT).toFixed(1)}" fill="rgba(34,197,94,0.095)" />
+        <rect x="${padL}" y="${cy.toFixed(1)}" width="${(cx - padL).toFixed(1)}" height="${(h - padB - cy).toFixed(1)}" fill="rgba(239,68,68,0.085)" />
+        <rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${(w - padR - cx).toFixed(1)}" height="${(h - padB - cy).toFixed(1)}" fill="rgba(234,179,8,0.085)" />
+
+        ${gridSvg}
+
+        <!-- Center Crosshairs at (100, 100) -->
+        <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${h - padB}" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" />
+        <line x1="${padL}" y1="${cy.toFixed(1)}" x2="${w - padR}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" />
+
+        <!-- Quadrant Summary Boxes -->
+        ${qBox(padL + 10, padT + 10, "Improving", "轉強", qMap.Improving, false)}
+        ${qBox(w - padR - 10, padT + 10, "Leading", "領先", qMap.Leading, true)}
+        ${qBox(padL + 10, h - padB - 54, "Lagging", "落後", qMap.Lagging, false)}
+        ${qBox(w - padR - 10, h - padB - 54, "Weakening", "轉弱", qMap.Weakening, true)}
+
+        <!-- Trails -->
+        ${trailsSvg}
+
+        <!-- Axis Titles -->
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">JdK RS-Ratio (相對強度) →</text>
+        <text x="15" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" transform="rotate(-90 15 ${(padT + plotH / 2).toFixed(1)})">JdK RS-Momentum (相對動能) →</text>
+      </svg>
+    `;
+
+    // Interactive hover & click
+    function describeItem(it) {
+      if (!infoEl || !it) return;
+      const tr = it.activeTrail;
+      const first = tr[0], last = tr[tr.length - 1];
+      const dx = (last.x - first.x).toFixed(2);
+      const dy = (last.y - first.y).toFixed(2);
+      const pathTxt = tr.map((p) => `${p.d.slice(5)}(${p.x},${p.y})`).join(" → ");
+      infoEl.innerHTML = `
+        <strong style="color:${it.color};" class="mono">${it.symbol}</strong>
+        <span>${it.label}</span>
+        <span class="badge b-muted">${it.quadrant}</span>
+        <span class="mono">近${trailDays}日軌跡: ${pathTxt}</span>
+        <span class="mono ${(last.x - first.x) >= 0 ? "text-emerald" : "text-crimson"}">ΔRatio ${dx >= 0 ? "+" : ""}${dx}</span>
+        <span class="mono ${(last.y - first.y) >= 0 ? "text-emerald" : "text-crimson"}">ΔMom ${dy >= 0 ? "+" : ""}${dy}</span>
+      `;
+    }
+
+    if (selectedSym) {
+      const selObj = slicedItems.find((x) => x.symbol === selectedSym);
+      if (selObj) describeItem(selObj);
+    }
+
+    container.querySelectorAll(".rrg-node").forEach((node) => {
+      node.addEventListener("mouseenter", () => {
+        const sym = node.dataset.sym;
+        const obj = slicedItems.find((x) => x.symbol === sym);
+        describeItem(obj);
+      });
+      node.addEventListener("click", () => {
+        if (typeof opts.onSelect === "function") opts.onSelect(node.dataset.sym);
+      });
+    });
+  }
+
   return {
     renderStockChart,
     renderEquityCurve,
-    renderThemeBarChart
+    renderThemeBarChart,
+    renderRRGChart
   };
 })();

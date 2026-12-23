@@ -49,8 +49,30 @@ if (Test-Path $ThemesFile) {
   }
 }
 $Benchmarks = @("SPY", "QQQ", "IWM")
-$AllTickers = ($Benchmarks + $RawTickers + $ThemeTickers) | Select-Object -Unique
-Write-Host "[1/7] Fetching daily OHLCV for $($AllTickers.Count) symbols (incl. $($ThemeDefs.Count) Themes)..." -ForegroundColor Yellow
+$RrgSectorDefs = @(
+  @{ s="XLK";  n="Technology 科技";              c="#38bdf8" }
+  @{ s="XLV";  n="Health Care 醫療";             c="#93c5fd" }
+  @{ s="XLF";  n="Financials 金融";              c="#fb923c" }
+  @{ s="XLE";  n="Energy 能源";                  c="#f59e0b" }
+  @{ s="XLI";  n="Industrials 工業";             c="#22c55e" }
+  @{ s="XLB";  n="Materials 原材料";             c="#86efac" }
+  @{ s="XLP";  n="Consumer Staples 必需消費";    c="#ef4444" }
+  @{ s="XLY";  n="Consumer Disc. 非必需消費";    c="#fb7185" }
+  @{ s="XLC";  n="Comm. Services 通訊";          c="#a78bfa" }
+  @{ s="XLU";  n="Utilities 公用事業";           c="#b45309" }
+  @{ s="XLRE"; n="Real Estate 房地產";           c="#d6a58a" }
+  @{ s="SMH";  n="Semiconductors 半導體";        c="#f8fafc" }
+  @{ s="IGV";  n="Software 軟件";                c="#f472b6" }
+  @{ s="XBI";  n="Biotech 生物科技";             c="#94a3b8" }
+  @{ s="GDX";  n="Gold Miners 金礦股";           c="#cbd5e1" }
+  @{ s="URA";  n="Uranium / Nuclear 鈾·核能";    c="#a3e635" }
+  @{ s="BOTZ"; n="Robotics & AI 機械人·AI";      c="#fde047" }
+  @{ s="IBIT"; n="Bitcoin 比特幣";               c="#22d3ee" }
+  @{ s="QTUM"; n="Quantum Computing 量子運算";   c="#67e8f9" }
+)
+$RrgTickers = $RrgSectorDefs | ForEach-Object { $_.s }
+$AllTickers = ($Benchmarks + $RrgTickers + $RawTickers + $ThemeTickers) | Select-Object -Unique
+Write-Host "[1/8] Fetching daily OHLCV for $($AllTickers.Count) symbols (incl. 19 RRG ETFs & $($ThemeDefs.Count) Themes)..." -ForegroundColor Yellow
 
 # 2. Parallel fetch via RunspacePool
 $FetchScript = {
@@ -884,6 +906,175 @@ foreach ($td in $ThemeDefs) {
 }
 $ThemesReport = $ThemesReport | Sort-Object heatScore -Descending
 
+# 8. Compute JdK Relative Rotation Graph (RRG) vs SPY — 5-day trail (default display: 3-trading-day trail)
+Write-Host "[8/8] Computing JdK Relative Rotation Graph (RRG) trails vs SPY..." -ForegroundColor Yellow
+
+function Compute-RrgTrailFromRatioSeries {
+  param([double[]]$RatioArr, [string[]]$DatesArr, [int]$TrailPoints = 6)
+  $n = $RatioArr.Count
+  if ($n -lt 45) { return @() }
+
+  # Step 1: Smooth RS with 10-day SMA, then Z-score over rolling 20-day window -> JdK RS-Ratio
+  $rs10 = New-Object double[] $n
+  for ($i = 0; $i -lt $n; $i++) {
+    $w = [math]::Min($i + 1, 10)
+    $s = 0.0; for ($j = $i - $w + 1; $j -le $i; $j++) { $s += $RatioArr[$j] }
+    $rs10[$i] = $s / $w
+  }
+
+  $rsRatio = New-Object double[] $n
+  for ($i = 0; $i -lt $n; $i++) {
+    if ($i -lt 25) { $rsRatio[$i] = 100.0; continue }
+    $win = 20
+    $mean = 0.0; for ($j = $i - $win + 1; $j -le $i; $j++) { $mean += $rs10[$j] }; $mean /= $win
+    $var = 0.0;  for ($j = $i - $win + 1; $j -le $i; $j++) { $d = $rs10[$j] - $mean; $var += $d * $d }
+    $std = [math]::Sqrt($var / $win)
+    # Blend structural ratio vs 30-day SMA + normalized z-score for smooth institutional JdK behavior
+    $s30 = 0.0; for ($j = $i - 29; $j -le $i; $j++) { $s30 += $RatioArr[$j] }; $s30 /= 30.0
+    $pctRel = (($rs10[$i] / [math]::Max(0.0001, $s30)) - 1.0) * 100.0
+    $zVal = $(if ($std -gt 0.0001) { ($rs10[$i] - $mean) / $std } else { 0.0 })
+    $rsRatio[$i] = 100.0 + (0.65 * $pctRel) + (0.95 * $zVal)
+  }
+
+  # Step 2: JdK RS-Momentum = rate of change of RS-Ratio smoothed
+  $rsMom = New-Object double[] $n
+  for ($i = 0; $i -lt $n; $i++) {
+    if ($i -lt 36) { $rsMom[$i] = 100.0; continue }
+    $momRaw = ($rsRatio[$i] - $rsRatio[$i - 10]) * 0.85
+    # Smooth over 3 days to match crisp directional arrows
+    $prevRaw = ($rsRatio[$i - 1] - $rsRatio[$i - 11]) * 0.85
+    $prev2Raw = ($rsRatio[$i - 2] - $rsRatio[$i - 12]) * 0.85
+    $rsMom[$i] = 100.0 + ($momRaw * 0.55 + $prevRaw * 0.30 + $prev2Raw * 0.15)
+  }
+
+  $pts = @()
+  $startPt = [math]::Max(0, $n - $TrailPoints)
+  for ($i = $startPt; $i -lt $n; $i++) {
+    $pts += [PSCustomObject]@{
+      d = $DatesArr[$i]
+      x = [math]::Round($rsRatio[$i], 2)
+      y = [math]::Round($rsMom[$i], 2)
+    }
+  }
+  return $pts
+}
+
+function Get-RrgQuadrant {
+  param([double]$X, [double]$Y)
+  if ($X -ge 100.0 -and $Y -ge 100.0) { return "Leading" }
+  if ($X -ge 100.0 -and $Y -lt 100.0)  { return "Weakening" }
+  if ($X -lt 100.0 -and $Y -ge 100.0)  { return "Improving" }
+  return "Lagging"
+}
+
+$RrgSectors = @()
+$RrgThemes  = @()
+
+if ($StockMap.ContainsKey("SPY")) {
+  $spyBars = $StockMap["SPY"].bars
+  $spyByDate = @{}
+  foreach ($sb in $spyBars) { $spyByDate[$sb.d] = $sb.c }
+  $spyDates = $spyBars | ForEach-Object { $_.d }
+
+  # A: 19 Sector / Theme ETFs vs SPY
+  foreach ($def in $RrgSectorDefs) {
+    $sym = $def.s
+    if (-not $StockMap.ContainsKey($sym)) { continue }
+    $bars = $StockMap[$sym].bars
+    $ratios = New-Object System.Collections.ArrayList
+    $dates  = New-Object System.Collections.ArrayList
+    foreach ($b in $bars) {
+      if ($spyByDate.ContainsKey($b.d) -and $spyByDate[$b.d] -gt 0) {
+        [void]$ratios.Add(100.0 * ($b.c / $spyByDate[$b.d]))
+        [void]$dates.Add($b.d)
+      }
+    }
+    if ($ratios.Count -lt 45) { continue }
+    $trail = Compute-RrgTrailFromRatioSeries -RatioArr $ratios.ToArray() -DatesArr $dates.ToArray() -TrailPoints 6
+    if ($trail.Count -ge 4) {
+      $head = $trail[$trail.Count - 1]
+      $RrgSectors += [PSCustomObject]@{
+        symbol   = $sym
+        label    = $def.n
+        color    = $def.c
+        quadrant = (Get-RrgQuadrant -X $head.x -Y $head.y)
+        x        = $head.x
+        y        = $head.y
+        trail    = $trail
+      }
+    }
+  }
+
+  # B: 14 Custom Hot Concepts (Equal-Weighted Basket) vs SPY
+  $ThemeColors = @("#22c55e","#38bdf8","#f59e0b","#a78bfa","#fb7185","#22d3ee","#fde047","#fb923c","#f472b6","#86efac","#93c5fd","#ef4444","#cbd5e1","#a3e635")
+  $ti = 0
+  foreach ($td in $ThemeDefs) {
+    $col = $ThemeColors[$ti % $ThemeColors.Count]; $ti++
+    # Build aligned equal-weighted basket index over last 65 SPY trading dates
+    $useDates = $spyDates | Select-Object -Last 65
+    $memberMaps = @()
+    foreach ($tk in $td.tickers) {
+      $sym = $tk.Trim().ToUpper()
+      if (-not $StockMap.ContainsKey($sym)) { continue }
+      $m = @{}
+      foreach ($mb in $StockMap[$sym].bars) { $m[$mb.d] = $mb.c }
+      if ($m.ContainsKey($useDates[0]) -and $m.ContainsKey($useDates[$useDates.Count - 1])) {
+        $memberMaps += @{ map = $m; base = $m[$useDates[0]] }
+      }
+    }
+    if ($memberMaps.Count -lt 2) { continue }
+
+    $ratios = New-Object System.Collections.ArrayList
+    $dates  = New-Object System.Collections.ArrayList
+    foreach ($dStr in $useDates) {
+      $sumNorm = 0.0; $cnt = 0
+      foreach ($mm in $memberMaps) {
+        if ($mm.map.ContainsKey($dStr) -and $mm.base -gt 0) {
+          $sumNorm += ($mm.map[$dStr] / $mm.base) * 100.0
+          $cnt++
+        }
+      }
+      if ($cnt -gt 0 -and $spyByDate[$dStr] -gt 0) {
+        $basketVal = $sumNorm / $cnt
+        [void]$ratios.Add(100.0 * ($basketVal / $spyByDate[$dStr]))
+        [void]$dates.Add($dStr)
+      }
+    }
+    if ($ratios.Count -lt 45) { continue }
+    $trail = Compute-RrgTrailFromRatioSeries -RatioArr $ratios.ToArray() -DatesArr $dates.ToArray() -TrailPoints 6
+    if ($trail.Count -ge 4) {
+      $head = $trail[$trail.Count - 1]
+      $ShortLabelMap = @{
+        "memory_storage"     = "儲存記憶體"
+        "optical_net"        = "光通訊"
+        "ai_semis"           = "AI晶片"
+        "cyber_ai_soft"      = "網安軟件"
+        "power_nuclear"      = "核電電力"
+        "quantum_space"      = "量子太空"
+        "crypto_fintech"     = "加密金融"
+        "gold_silver_metals" = "金銀銅"
+        "mega_internet"      = "互聯網"
+        "ev_robotics"        = "EV機械人"
+        "biotech_medtech"    = "醫療生技"
+        "consumer_growth"    = "消費品牌"
+        "clean_solar"        = "太陽能"
+        "sector_etfs"        = "大板塊ETF"
+      }
+      $shortCode = $(if ($ShortLabelMap.ContainsKey($td.id)) { $ShortLabelMap[$td.id] } else { $td.id })
+      $RrgThemes += [PSCustomObject]@{
+        id       = $td.id
+        symbol   = $shortCode
+        label    = $td.name
+        color    = $col
+        quadrant = (Get-RrgQuadrant -X $head.x -Y $head.y)
+        x        = $head.x
+        y        = $head.y
+        trail    = $trail
+      }
+    }
+  }
+}
+
 function Get-ZoneTimeString {
   param([string]$WinId, [string]$IanaId, [string]$Suffix)
   try {
@@ -908,6 +1099,7 @@ $Payload = [PSCustomObject]@{
   spyBench       = [PSCustomObject]@{ r1d = [math]::Round($Spy1D,2); r5d = [math]::Round($Spy5D,2); r1m = [math]::Round($Spy1M,2); r3m = [math]::Round($Spy3M,2) }
   diffSummary    = [PSCustomObject]@{ newCount = $NewCount; keptCount = $KeptCount; removedCount = $RemovedCount }
   regime         = [PSCustomObject]@{ status = $RegimeStatus; label = $RegimeLabel; advice = $RegimeAdvice; indices = $RegimeIndices }
+  rrg            = [PSCustomObject]@{ benchmark = "SPY"; asOf = $LatestDate; sectors = $RrgSectors; themes = $RrgThemes }
   themes         = $ThemesReport
   todayPicks     = $TodayWithCharts
   removedPicks   = $RemovedList

@@ -1,1181 +1,1181 @@
-﻿[
-    {
-        "date":  "2026-12-14",
-        "picks":  [
-                      {
-                          "symbol":  "TTD",
-                          "name":  "The Trade Desk, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  14.61,
-                          "entry":  15.07,
-                          "stop":  14.5,
-                          "stopPct":  3.78
-                      },
-                      {
-                          "symbol":  "DOCU",
-                          "name":  "DocuSign, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  80.7,
-                          "entry":  84.77,
-                          "stop":  80.36,
-                          "stopPct":  5.2
-                      },
-                      {
-                          "symbol":  "S",
-                          "name":  "SentinelOne, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  30.33,
-                          "entry":  32.29,
-                          "stop":  30.2,
-                          "stopPct":  6.47
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  91,
-                          "close":  430.13,
-                          "entry":  452.78,
-                          "stop":  424.55,
-                          "stopPct":  6.23
-                      },
-                      {
-                          "symbol":  "DUOL",
-                          "name":  "Duolingo, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  161.4,
-                          "entry":  169.07,
-                          "stop":  160.83,
-                          "stopPct":  4.87
-                      },
-                      {
-                          "symbol":  "RBLX",
-                          "name":  "Roblox Corporation",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  85,
-                          "close":  70.5,
-                          "entry":  74.44,
-                          "stop":  69.89,
-                          "stopPct":  6.11
-                      },
-                      {
-                          "symbol":  "ELF",
-                          "name":  "e.l.f. Beauty, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  85,
-                          "close":  113.06,
-                          "entry":  118.52,
-                          "stop":  112.65,
-                          "stopPct":  4.95
-                      },
-                      {
-                          "symbol":  "XYZ",
-                          "name":  "Block, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  84,
-                          "close":  73.38,
-                          "entry":  73.31,
-                          "stop":  76.59,
-                          "stopPct":  4.47
-                      },
-                      {
-                          "symbol":  "FTNT",
-                          "name":  "Fortinet, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  168.37,
-                          "entry":  177.91,
-                          "stop":  168,
-                          "stopPct":  5.57
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  81,
-                          "close":  392.09,
-                          "entry":  411.45,
-                          "stop":  389.36,
-                          "stopPct":  5.37
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-15",
-        "picks":  [
-                      {
-                          "symbol":  "PLTR",
-                          "name":  "Palantir Technologies Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  177.96,
-                          "entry":  182.59,
-                          "stop":  175.15,
-                          "stopPct":  4.07
-                      },
-                      {
-                          "symbol":  "TMDX",
-                          "name":  "TransMedics Group, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  93.89,
-                          "entry":  96.5,
-                          "stop":  93.37,
-                          "stopPct":  3.24
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  97,
-                          "close":  439.64,
-                          "entry":  448.57,
-                          "stop":  419.65,
-                          "stopPct":  6.45
-                      },
-                      {
-                          "symbol":  "DUOL",
-                          "name":  "Duolingo, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  95,
-                          "close":  161.3,
-                          "entry":  164.9,
-                          "stop":  158.69,
-                          "stopPct":  3.77
-                      },
-                      {
-                          "symbol":  "IOT",
-                          "name":  "Samsara Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  94,
-                          "close":  41.44,
-                          "entry":  42.28,
-                          "stop":  40.42,
-                          "stopPct":  4.4
-                      },
-                      {
-                          "symbol":  "ANET",
-                          "name":  "Arista Networks, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  93,
-                          "close":  190.48,
-                          "entry":  196.47,
-                          "stop":  187.16,
-                          "stopPct":  4.74
-                      },
-                      {
-                          "symbol":  "VKTX",
-                          "name":  "Viking Therapeutics, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  40.13,
-                          "entry":  41.07,
-                          "stop":  38.89,
-                          "stopPct":  5.31
-                      },
-                      {
-                          "symbol":  "FTNT",
-                          "name":  "Fortinet, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  90,
-                          "close":  171.6,
-                          "entry":  174.52,
-                          "stop":  165.17,
-                          "stopPct":  5.36
-                      },
-                      {
-                          "symbol":  "RBLX",
-                          "name":  "Roblox Corporation",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  71.65,
-                          "entry":  74.44,
-                          "stop":  69.97,
-                          "stopPct":  6
-                      },
-                      {
-                          "symbol":  "TTD",
-                          "name":  "The Trade Desk, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  82,
-                          "close":  14.15,
-                          "entry":  14.1,
-                          "stop":  14.95,
-                          "stopPct":  6.03
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  81,
-                          "close":  391.94,
-                          "entry":  411.45,
-                          "stop":  386.76,
-                          "stopPct":  6
-                      },
-                      {
-                          "symbol":  "ELF",
-                          "name":  "e.l.f. Beauty, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  78,
-                          "close":  108.75,
-                          "entry":  108.11,
-                          "stop":  115.04,
-                          "stopPct":  6.41
-                      },
-                      {
-                          "symbol":  "MPWR",
-                          "name":  "Monolithic Power Systems, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  78,
-                          "close":  1280.33,
-                          "entry":  1278.6,
-                          "stop":  1329.27,
-                          "stopPct":  3.96
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-16",
-        "picks":  [
-                      {
-                          "symbol":  "MOD",
-                          "name":  "Modexus Solutions, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  253.09,
-                          "entry":  254.61,
-                          "stop":  251.97,
-                          "stopPct":  1.04
-                      },
-                      {
-                          "symbol":  "CELH",
-                          "name":  "Celsius Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  34.13,
-                          "entry":  34.37,
-                          "stop":  33.36,
-                          "stopPct":  2.94
-                      },
-                      {
-                          "symbol":  "OKTA",
-                          "name":  "Okta, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  209.54,
-                          "entry":  212.17,
-                          "stop":  201.29,
-                          "stopPct":  5.13
-                      },
-                      {
-                          "symbol":  "RBLX",
-                          "name":  "Roblox Corporation",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  98,
-                          "close":  69.46,
-                          "entry":  71.14,
-                          "stop":  68.19,
-                          "stopPct":  4.15
-                      },
-                      {
-                          "symbol":  "DOCU",
-                          "name":  "DocuSign, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  80.9,
-                          "entry":  81.58,
-                          "stop":  77.58,
-                          "stopPct":  4.9
-                      },
-                      {
-                          "symbol":  "PLTR",
-                          "name":  "Palantir Technologies Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  182.96,
-                          "entry":  184.22,
-                          "stop":  176.88,
-                          "stopPct":  3.98
-                      },
-                      {
-                          "symbol":  "GTLB",
-                          "name":  "GitLab Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  49.25,
-                          "entry":  49.8,
-                          "stop":  46.99,
-                          "stopPct":  5.64
-                      },
-                      {
-                          "symbol":  "CVNA",
-                          "name":  "Carvana Co.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  95,
-                          "close":  76.74,
-                          "entry":  77.41,
-                          "stop":  75.13,
-                          "stopPct":  2.95
-                      },
-                      {
-                          "symbol":  "ZS",
-                          "name":  "Zscaler, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  262.15,
-                          "entry":  266.17,
-                          "stop":  254.05,
-                          "stopPct":  4.55
-                      },
-                      {
-                          "symbol":  "SHOP",
-                          "name":  "Shopify Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  168.26,
-                          "entry":  172.22,
-                          "stop":  163.57,
-                          "stopPct":  5.02
-                      },
-                      {
-                          "symbol":  "APP",
-                          "name":  "Applovin Corporation",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  87,
-                          "close":  448.21,
-                          "entry":  463.46,
-                          "stop":  435.65,
-                          "stopPct":  6
-                      },
-                      {
-                          "symbol":  "VKTX",
-                          "name":  "Viking Therapeutics, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  85,
-                          "close":  39.15,
-                          "entry":  41.74,
-                          "stop":  39.24,
-                          "stopPct":  5.99
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  81,
-                          "close":  391.28,
-                          "entry":  410.99,
-                          "stop":  386.58,
-                          "stopPct":  5.94
-                      },
-                      {
-                          "symbol":  "COHR",
-                          "name":  "Coherent Corp.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  79,
-                          "close":  258.98,
-                          "entry":  275.48,
-                          "stop":  258.95,
-                          "stopPct":  6
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-17",
-        "picks":  [
-                      {
-                          "symbol":  "S",
-                          "name":  "SentinelOne, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  32.06,
-                          "entry":  32.55,
-                          "stop":  31.42,
-                          "stopPct":  3.47
-                      },
-                      {
-                          "symbol":  "OKTA",
-                          "name":  "Okta, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  212.77,
-                          "entry":  216.53,
-                          "stop":  209.13,
-                          "stopPct":  3.42
-                      },
-                      {
-                          "symbol":  "VKTX",
-                          "name":  "Viking Therapeutics, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  97,
-                          "close":  39.84,
-                          "entry":  40.07,
-                          "stop":  38.71,
-                          "stopPct":  3.39
-                      },
-                      {
-                          "symbol":  "ZS",
-                          "name":  "Zscaler, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  97,
-                          "close":  268.91,
-                          "entry":  270.9,
-                          "stop":  261.48,
-                          "stopPct":  3.48
-                      },
-                      {
-                          "symbol":  "GTLB",
-                          "name":  "GitLab Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  49.58,
-                          "entry":  50.31,
-                          "stop":  48.52,
-                          "stopPct":  3.56
-                      },
-                      {
-                          "symbol":  "CRWD",
-                          "name":  "CrowdStrike Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  95,
-                          "close":  241.1,
-                          "entry":  242.86,
-                          "stop":  234.14,
-                          "stopPct":  3.59
-                      },
-                      {
-                          "symbol":  "CELH",
-                          "name":  "Celsius Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  95,
-                          "close":  34.58,
-                          "entry":  35.23,
-                          "stop":  33.57,
-                          "stopPct":  4.71
-                      },
-                      {
-                          "symbol":  "CVNA",
-                          "name":  "Carvana Co.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  94,
-                          "close":  77.37,
-                          "entry":  79.52,
-                          "stop":  76.94,
-                          "stopPct":  3.24
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  465.99,
-                          "entry":  467.36,
-                          "stop":  450.37,
-                          "stopPct":  3.64
-                      },
-                      {
-                          "symbol":  "PLTR",
-                          "name":  "Palantir Technologies Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  194.8,
-                          "entry":  196.15,
-                          "stop":  186.57,
-                          "stopPct":  4.88
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  86,
-                          "close":  414.61,
-                          "entry":  418.81,
-                          "stop":  393.68,
-                          "stopPct":  6
-                      },
-                      {
-                          "symbol":  "COHR",
-                          "name":  "Coherent Corp.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  287.37,
-                          "entry":  289.43,
-                          "stop":  272.06,
-                          "stopPct":  6
-                      },
-                      {
-                          "symbol":  "NET",
-                          "name":  "Cloudflare, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  366.05,
-                          "entry":  367.25,
-                          "stop":  352.79,
-                          "stopPct":  3.94
-                      },
-                      {
-                          "symbol":  "RMBS",
-                          "name":  "Rambus, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  95.55,
-                          "entry":  95.95,
-                          "stop":  91.83,
-                          "stopPct":  4.29
-                      },
-                      {
-                          "symbol":  "AFRM",
-                          "name":  "Affirm Holdings, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  68.5,
-                          "entry":  69.25,
-                          "stop":  66.54,
-                          "stopPct":  3.91
-                      },
-                      {
-                          "symbol":  "FN",
-                          "name":  "Fabrinet",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  83,
-                          "close":  393.01,
-                          "entry":  398.73,
-                          "stop":  374.81,
-                          "stopPct":  6
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-18",
-        "picks":  [
-                      {
-                          "symbol":  "DOCU",
-                          "name":  "DocuSign, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  97,
-                          "close":  80.64,
-                          "entry":  80.96,
-                          "stop":  78.1,
-                          "stopPct":  3.53
-                      },
-                      {
-                          "symbol":  "GTLB",
-                          "name":  "GitLab Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  51.44,
-                          "entry":  51.79,
-                          "stop":  49.12,
-                          "stopPct":  5.16
-                      },
-                      {
-                          "symbol":  "MPWR",
-                          "name":  "Monolithic Power Systems, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  93,
-                          "close":  1537.67,
-                          "entry":  1547.48,
-                          "stop":  1474.44,
-                          "stopPct":  4.72
-                      },
-                      {
-                          "symbol":  "TMDX",
-                          "name":  "TransMedics Group, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  93,
-                          "close":  94.51,
-                          "entry":  96.43,
-                          "stop":  90.69,
-                          "stopPct":  5.95
-                      },
-                      {
-                          "symbol":  "RBLX",
-                          "name":  "Roblox Corporation",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  71.85,
-                          "entry":  72.9,
-                          "stop":  70.26,
-                          "stopPct":  3.62
-                      },
-                      {
-                          "symbol":  "VKTX",
-                          "name":  "Viking Therapeutics, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  91,
-                          "close":  38.78,
-                          "entry":  39.73,
-                          "stop":  37.83,
-                          "stopPct":  4.78
-                      },
-                      {
-                          "symbol":  "CELH",
-                          "name":  "Celsius Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  35.8,
-                          "entry":  36.38,
-                          "stop":  34.56,
-                          "stopPct":  5
-                      },
-                      {
-                          "symbol":  "NET",
-                          "name":  "Cloudflare, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  374.83,
-                          "entry":  388.99,
-                          "stop":  367.89,
-                          "stopPct":  5.42
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  87,
-                          "close":  440.81,
-                          "entry":  442.89,
-                          "stop":  418.96,
-                          "stopPct":  5.4
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  85,
-                          "close":  487.45,
-                          "entry":  504,
-                          "stop":  478.37,
-                          "stopPct":  5.09
-                      },
-                      {
-                          "symbol":  "SHOP",
-                          "name":  "Shopify Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  84,
-                          "close":  165.71,
-                          "entry":  171.47,
-                          "stop":  160.68,
-                          "stopPct":  6.29
-                      },
-                      {
-                          "symbol":  "COHR",
-                          "name":  "Coherent Corp.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  83,
-                          "close":  293.34,
-                          "entry":  295.49,
-                          "stop":  278.66,
-                          "stopPct":  5.7
-                      },
-                      {
-                          "symbol":  "AFRM",
-                          "name":  "Affirm Holdings, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  83,
-                          "close":  68.31,
-                          "entry":  70.27,
-                          "stop":  67.82,
-                          "stopPct":  3.49
-                      },
-                      {
-                          "symbol":  "AVAV",
-                          "name":  "AeroVironment, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  80,
-                          "close":  137.33,
-                          "entry":  137.66,
-                          "stop":  130.17,
-                          "stopPct":  5.44
-                      },
-                      {
-                          "symbol":  "PINS",
-                          "name":  "Pinterest, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  78,
-                          "close":  19.77,
-                          "entry":  19.63,
-                          "stop":  20.18,
-                          "stopPct":  2.8
-                      },
-                      {
-                          "symbol":  "ELF",
-                          "name":  "e.l.f. Beauty, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  71,
-                          "close":  111.8,
-                          "entry":  109.72,
-                          "stop":  115.1,
-                          "stopPct":  4.9
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-21",
-        "picks":  [
-                      {
-                          "symbol":  "TOST",
-                          "name":  "Toast, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  33.45,
-                          "entry":  34.07,
-                          "stop":  33.11,
-                          "stopPct":  2.82
-                      },
-                      {
-                          "symbol":  "ZS",
-                          "name":  "Zscaler, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  286.19,
-                          "entry":  290.57,
-                          "stop":  278.81,
-                          "stopPct":  4.05
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  493.26,
-                          "entry":  504,
-                          "stop":  477.85,
-                          "stopPct":  5.19
-                      },
-                      {
-                          "symbol":  "IOT",
-                          "name":  "Samsara Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  42.84,
-                          "entry":  44.54,
-                          "stop":  42.42,
-                          "stopPct":  4.76
-                      },
-                      {
-                          "symbol":  "DUOL",
-                          "name":  "Duolingo, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  177.41,
-                          "entry":  179.85,
-                          "stop":  175.55,
-                          "stopPct":  2.39
-                      },
-                      {
-                          "symbol":  "FTNT",
-                          "name":  "Fortinet, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  95,
-                          "close":  195.13,
-                          "entry":  196.78,
-                          "stop":  189,
-                          "stopPct":  3.95
-                      },
-                      {
-                          "symbol":  "MPWR",
-                          "name":  "Monolithic Power Systems, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  1532.54,
-                          "entry":  1547.48,
-                          "stop":  1486.53,
-                          "stopPct":  3.94
-                      },
-                      {
-                          "symbol":  "GTLB",
-                          "name":  "GitLab Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  91,
-                          "close":  53.65,
-                          "entry":  54.25,
-                          "stop":  50.91,
-                          "stopPct":  6.16
-                      },
-                      {
-                          "symbol":  "DOCU",
-                          "name":  "DocuSign, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  90,
-                          "close":  79.6,
-                          "entry":  82.08,
-                          "stop":  78.94,
-                          "stopPct":  3.83
-                      },
-                      {
-                          "symbol":  "PLTR",
-                          "name":  "Palantir Technologies Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  207.04,
-                          "entry":  211.18,
-                          "stop":  204.1,
-                          "stopPct":  3.35
-                      },
-                      {
-                          "symbol":  "NET",
-                          "name":  "Cloudflare, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  398,
-                          "entry":  398.4,
-                          "stop":  376.72,
-                          "stopPct":  5.44
-                      },
-                      {
-                          "symbol":  "CRWD",
-                          "name":  "CrowdStrike Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  256.12,
-                          "entry":  260.69,
-                          "stop":  249.75,
-                          "stopPct":  4.2
-                      },
-                      {
-                          "symbol":  "ANET",
-                          "name":  "Arista Networks, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  230.67,
-                          "entry":  232.06,
-                          "stop":  226.03,
-                          "stopPct":  2.6
-                      },
-                      {
-                          "symbol":  "APP",
-                          "name":  "Applovin Corporation",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  496.16,
-                          "entry":  502.8,
-                          "stop":  488.82,
-                          "stopPct":  2.78
-                      },
-                      {
-                          "symbol":  "TMDX",
-                          "name":  "TransMedics Group, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  95.54,
-                          "entry":  97.4,
-                          "stop":  92.9,
-                          "stopPct":  4.62
-                      },
-                      {
-                          "symbol":  "RIOT",
-                          "name":  "Riot Platforms, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  87,
-                          "close":  17.55,
-                          "entry":  17.34,
-                          "stop":  18.37,
-                          "stopPct":  5.94
-                      },
-                      {
-                          "symbol":  "AXON",
-                          "name":  "Axon Enterprise, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  87,
-                          "close":  445.76,
-                          "entry":  459.13,
-                          "stop":  437.37,
-                          "stopPct":  4.74
-                      },
-                      {
-                          "symbol":  "CAVA",
-                          "name":  "CAVA Group, Inc.",
-                          "strategy":  "LUK_SHORT_50EMA",
-                          "side":  "SHORT",
-                          "score":  78,
-                          "close":  54.99,
-                          "entry":  54.53,
-                          "stop":  57.17,
-                          "stopPct":  4.84
-                      }
-                  ]
-    },
-    {
-        "date":  "2026-12-22",
-        "picks":  [
-                      {
-                          "symbol":  "NET",
-                          "name":  "Cloudflare, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  388.59,
-                          "entry":  398.4,
-                          "stop":  382.51,
-                          "stopPct":  3.99
-                      },
-                      {
-                          "symbol":  "PANW",
-                          "name":  "Palo Alto Networks, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  492.88,
-                          "entry":  504,
-                          "stop":  482.14,
-                          "stopPct":  4.34
-                      },
-                      {
-                          "symbol":  "TOST",
-                          "name":  "Toast, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  33.21,
-                          "entry":  33.65,
-                          "stop":  32.83,
-                          "stopPct":  2.44
-                      },
-                      {
-                          "symbol":  "ZS",
-                          "name":  "Zscaler, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  282.74,
-                          "entry":  287.05,
-                          "stop":  279.02,
-                          "stopPct":  2.8
-                      },
-                      {
-                          "symbol":  "DOCU",
-                          "name":  "DocuSign, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  99,
-                          "close":  80.69,
-                          "entry":  81.07,
-                          "stop":  79.51,
-                          "stopPct":  1.92
-                      },
-                      {
-                          "symbol":  "S",
-                          "name":  "SentinelOne, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  98,
-                          "close":  34.02,
-                          "entry":  34.27,
-                          "stop":  33.15,
-                          "stopPct":  3.27
-                      },
-                      {
-                          "symbol":  "CELH",
-                          "name":  "Celsius Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  97,
-                          "close":  35.16,
-                          "entry":  35.35,
-                          "stop":  33.22,
-                          "stopPct":  6.03
-                      },
-                      {
-                          "symbol":  "APP",
-                          "name":  "Applovin Corporation",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  96,
-                          "close":  497.6,
-                          "entry":  504.16,
-                          "stop":  488.33,
-                          "stopPct":  3.14
-                      },
-                      {
-                          "symbol":  "IOT",
-                          "name":  "Samsara Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  94,
-                          "close":  43.24,
-                          "entry":  43.5,
-                          "stop":  42.12,
-                          "stopPct":  3.17
-                      },
-                      {
-                          "symbol":  "CRWD",
-                          "name":  "CrowdStrike Holdings, Inc.",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  94,
-                          "close":  253.46,
-                          "entry":  257.14,
-                          "stop":  249.15,
-                          "stopPct":  3.11
-                      },
-                      {
-                          "symbol":  "FTNT",
-                          "name":  "Fortinet, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  93,
-                          "close":  196.73,
-                          "entry":  197.6,
-                          "stop":  192.52,
-                          "stopPct":  2.57
-                      },
-                      {
-                          "symbol":  "RBLX",
-                          "name":  "Roblox Corporation",
-                          "strategy":  "LUK_PULLBACK",
-                          "side":  "LONG",
-                          "score":  93,
-                          "close":  75.43,
-                          "entry":  78.16,
-                          "stop":  74.72,
-                          "stopPct":  4.4
-                      },
-                      {
-                          "symbol":  "MP",
-                          "name":  "MP Materials Corp.",
-                          "strategy":  "EP_RADAR",
-                          "side":  "LONG",
-                          "score":  92,
-                          "close":  40.83,
-                          "entry":  42.48,
-                          "stop":  37.48,
-                          "stopPct":  11.77
-                      },
-                      {
-                          "symbol":  "SHOP",
-                          "name":  "Shopify Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  89,
-                          "close":  176.01,
-                          "entry":  177.46,
-                          "stop":  170.52,
-                          "stopPct":  3.91
-                      },
-                      {
-                          "symbol":  "ANET",
-                          "name":  "Arista Networks, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  88,
-                          "close":  226.3,
-                          "entry":  232.06,
-                          "stop":  220.52,
-                          "stopPct":  4.97
-                      },
-                      {
-                          "symbol":  "NTAP",
-                          "name":  "NetApp, Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  86,
-                          "close":  200.26,
-                          "entry":  201.27,
-                          "stop":  193.79,
-                          "stopPct":  3.72
-                      },
-                      {
-                          "symbol":  "SNOW",
-                          "name":  "Snowflake Inc.",
-                          "strategy":  "QULLA_BREAKOUT",
-                          "side":  "LONG",
-                          "score":  85,
-                          "close":  294.59,
-                          "entry":  300.79,
-                          "stop":  289.4,
-                          "stopPct":  3.79
-                      }
-                  ]
-    }
+[
+  {
+    "date": "2026-12-14",
+    "picks": [
+      {
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 14.61,
+        "entry": 15.07,
+        "stop": 14.5,
+        "stopPct": 3.78
+      },
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 80.7,
+        "entry": 84.77,
+        "stop": 80.36,
+        "stopPct": 5.2
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 30.33,
+        "entry": 32.29,
+        "stop": 30.2,
+        "stopPct": 6.47
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 91,
+        "close": 430.13,
+        "entry": 452.78,
+        "stop": 424.55,
+        "stopPct": 6.23
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 89,
+        "close": 161.4,
+        "entry": 169.07,
+        "stop": 160.83,
+        "stopPct": 4.87
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 85,
+        "close": 70.5,
+        "entry": 74.44,
+        "stop": 69.89,
+        "stopPct": 6.11
+      },
+      {
+        "symbol": "ELF",
+        "name": "e.l.f. Beauty, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 85,
+        "close": 113.06,
+        "entry": 118.52,
+        "stop": 112.65,
+        "stopPct": 4.95
+      },
+      {
+        "symbol": "XYZ",
+        "name": "Block, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 84,
+        "close": 73.38,
+        "entry": 73.31,
+        "stop": 76.59,
+        "stopPct": 4.47
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 84,
+        "close": 168.37,
+        "entry": 177.91,
+        "stop": 168,
+        "stopPct": 5.57
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 81,
+        "close": 392.09,
+        "entry": 411.45,
+        "stop": 389.36,
+        "stopPct": 5.37
+      }
+    ]
+  },
+  {
+    "date": "2026-12-15",
+    "picks": [
+      {
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 177.96,
+        "entry": 182.59,
+        "stop": 175.15,
+        "stopPct": 4.07
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 93.89,
+        "entry": 96.5,
+        "stop": 93.37,
+        "stopPct": 3.24
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 439.64,
+        "entry": 448.57,
+        "stop": 419.65,
+        "stopPct": 6.45
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 161.3,
+        "entry": 164.9,
+        "stop": 158.69,
+        "stopPct": 3.77
+      },
+      {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 41.44,
+        "entry": 42.28,
+        "stop": 40.42,
+        "stopPct": 4.4
+      },
+      {
+        "symbol": "ANET",
+        "name": "Arista Networks, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 93,
+        "close": 190.48,
+        "entry": 196.47,
+        "stop": 187.16,
+        "stopPct": 4.74
+      },
+      {
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 40.13,
+        "entry": 41.07,
+        "stop": 38.89,
+        "stopPct": 5.31
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 90,
+        "close": 171.6,
+        "entry": 174.52,
+        "stop": 165.17,
+        "stopPct": 5.36
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 71.65,
+        "entry": 74.44,
+        "stop": 69.97,
+        "stopPct": 6
+      },
+      {
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 82,
+        "close": 14.15,
+        "entry": 14.1,
+        "stop": 14.95,
+        "stopPct": 6.03
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 81,
+        "close": 391.94,
+        "entry": 411.45,
+        "stop": 386.76,
+        "stopPct": 6
+      },
+      {
+        "symbol": "ELF",
+        "name": "e.l.f. Beauty, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 78,
+        "close": 108.75,
+        "entry": 108.11,
+        "stop": 115.04,
+        "stopPct": 6.41
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 78,
+        "close": 1280.33,
+        "entry": 1278.6,
+        "stop": 1329.27,
+        "stopPct": 3.96
+      }
+    ]
+  },
+  {
+    "date": "2026-12-16",
+    "picks": [
+      {
+        "symbol": "MOD",
+        "name": "Modexus Solutions, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 253.09,
+        "entry": 254.61,
+        "stop": 251.97,
+        "stopPct": 1.04
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 34.13,
+        "entry": 34.37,
+        "stop": 33.36,
+        "stopPct": 2.94
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 209.54,
+        "entry": 212.17,
+        "stop": 201.29,
+        "stopPct": 5.13
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 98,
+        "close": 69.46,
+        "entry": 71.14,
+        "stop": 68.19,
+        "stopPct": 4.15
+      },
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 80.9,
+        "entry": 81.58,
+        "stop": 77.58,
+        "stopPct": 4.9
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 182.96,
+        "entry": 184.22,
+        "stop": 176.88,
+        "stopPct": 3.98
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 49.25,
+        "entry": 49.8,
+        "stop": 46.99,
+        "stopPct": 5.64
+      },
+      {
+        "symbol": "CVNA",
+        "name": "Carvana Co.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 76.74,
+        "entry": 77.41,
+        "stop": 75.13,
+        "stopPct": 2.95
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 262.15,
+        "entry": 266.17,
+        "stop": 254.05,
+        "stopPct": 4.55
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 168.26,
+        "entry": 172.22,
+        "stop": 163.57,
+        "stopPct": 5.02
+      },
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 87,
+        "close": 448.21,
+        "entry": 463.46,
+        "stop": 435.65,
+        "stopPct": 6
+      },
+      {
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 85,
+        "close": 39.15,
+        "entry": 41.74,
+        "stop": 39.24,
+        "stopPct": 5.99
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 81,
+        "close": 391.28,
+        "entry": 410.99,
+        "stop": 386.58,
+        "stopPct": 5.94
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 79,
+        "close": 258.98,
+        "entry": 275.48,
+        "stop": 258.95,
+        "stopPct": 6
+      }
+    ]
+  },
+  {
+    "date": "2026-12-17",
+    "picks": [
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 32.06,
+        "entry": 32.55,
+        "stop": 31.42,
+        "stopPct": 3.47
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 212.77,
+        "entry": 216.53,
+        "stop": 209.13,
+        "stopPct": 3.42
+      },
+      {
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 39.84,
+        "entry": 40.07,
+        "stop": 38.71,
+        "stopPct": 3.39
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 268.91,
+        "entry": 270.9,
+        "stop": 261.48,
+        "stopPct": 3.48
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 49.58,
+        "entry": 50.31,
+        "stop": 48.52,
+        "stopPct": 3.56
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 241.1,
+        "entry": 242.86,
+        "stop": 234.14,
+        "stopPct": 3.59
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 34.58,
+        "entry": 35.23,
+        "stop": 33.57,
+        "stopPct": 4.71
+      },
+      {
+        "symbol": "CVNA",
+        "name": "Carvana Co.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 77.37,
+        "entry": 79.52,
+        "stop": 76.94,
+        "stopPct": 3.24
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 465.99,
+        "entry": 467.36,
+        "stop": 450.37,
+        "stopPct": 3.64
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 194.8,
+        "entry": 196.15,
+        "stop": 186.57,
+        "stopPct": 4.88
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 86,
+        "close": 414.61,
+        "entry": 418.81,
+        "stop": 393.68,
+        "stopPct": 6
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 84,
+        "close": 287.37,
+        "entry": 289.43,
+        "stop": 272.06,
+        "stopPct": 6
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 84,
+        "close": 366.05,
+        "entry": 367.25,
+        "stop": 352.79,
+        "stopPct": 3.94
+      },
+      {
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 84,
+        "close": 95.55,
+        "entry": 95.95,
+        "stop": 91.83,
+        "stopPct": 4.29
+      },
+      {
+        "symbol": "AFRM",
+        "name": "Affirm Holdings, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 84,
+        "close": 68.5,
+        "entry": 69.25,
+        "stop": 66.54,
+        "stopPct": 3.91
+      },
+      {
+        "symbol": "FN",
+        "name": "Fabrinet",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 83,
+        "close": 393.01,
+        "entry": 398.73,
+        "stop": 374.81,
+        "stopPct": 6
+      }
+    ]
+  },
+  {
+    "date": "2026-12-18",
+    "picks": [
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 80.64,
+        "entry": 80.96,
+        "stop": 78.1,
+        "stopPct": 3.53
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 51.44,
+        "entry": 51.79,
+        "stop": 49.12,
+        "stopPct": 5.16
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 93,
+        "close": 1537.67,
+        "entry": 1547.48,
+        "stop": 1474.44,
+        "stopPct": 4.72
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 93,
+        "close": 94.51,
+        "entry": 96.43,
+        "stop": 90.69,
+        "stopPct": 5.95
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 71.85,
+        "entry": 72.9,
+        "stop": 70.26,
+        "stopPct": 3.62
+      },
+      {
+        "symbol": "VKTX",
+        "name": "Viking Therapeutics, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 91,
+        "close": 38.78,
+        "entry": 39.73,
+        "stop": 37.83,
+        "stopPct": 4.78
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 89,
+        "close": 35.8,
+        "entry": 36.38,
+        "stop": 34.56,
+        "stopPct": 5
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 374.83,
+        "entry": 388.99,
+        "stop": 367.89,
+        "stopPct": 5.42
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 87,
+        "close": 440.81,
+        "entry": 442.89,
+        "stop": 418.96,
+        "stopPct": 5.4
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 85,
+        "close": 487.45,
+        "entry": 504,
+        "stop": 478.37,
+        "stopPct": 5.09
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 84,
+        "close": 165.71,
+        "entry": 171.47,
+        "stop": 160.68,
+        "stopPct": 6.29
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 83,
+        "close": 293.34,
+        "entry": 295.49,
+        "stop": 278.66,
+        "stopPct": 5.7
+      },
+      {
+        "symbol": "AFRM",
+        "name": "Affirm Holdings, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 83,
+        "close": 68.31,
+        "entry": 70.27,
+        "stop": 67.82,
+        "stopPct": 3.49
+      },
+      {
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 80,
+        "close": 137.33,
+        "entry": 137.66,
+        "stop": 130.17,
+        "stopPct": 5.44
+      },
+      {
+        "symbol": "PINS",
+        "name": "Pinterest, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 78,
+        "close": 19.77,
+        "entry": 19.63,
+        "stop": 20.18,
+        "stopPct": 2.8
+      },
+      {
+        "symbol": "ELF",
+        "name": "e.l.f. Beauty, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 71,
+        "close": 111.8,
+        "entry": 109.72,
+        "stop": 115.1,
+        "stopPct": 4.9
+      }
+    ]
+  },
+  {
+    "date": "2026-12-21",
+    "picks": [
+      {
+        "symbol": "TOST",
+        "name": "Toast, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 33.45,
+        "entry": 34.07,
+        "stop": 33.11,
+        "stopPct": 2.82
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 286.19,
+        "entry": 290.57,
+        "stop": 278.81,
+        "stopPct": 4.05
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 96,
+        "close": 493.26,
+        "entry": 504,
+        "stop": 477.85,
+        "stopPct": 5.19
+      },
+      {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 42.84,
+        "entry": 44.54,
+        "stop": 42.42,
+        "stopPct": 4.76
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 177.41,
+        "entry": 179.85,
+        "stop": 175.55,
+        "stopPct": 2.39
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 95,
+        "close": 195.13,
+        "entry": 196.78,
+        "stop": 189,
+        "stopPct": 3.95
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 92,
+        "close": 1532.54,
+        "entry": 1547.48,
+        "stop": 1486.53,
+        "stopPct": 3.94
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 91,
+        "close": 53.65,
+        "entry": 54.25,
+        "stop": 50.91,
+        "stopPct": 6.16
+      },
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 90,
+        "close": 79.6,
+        "entry": 82.08,
+        "stop": 78.94,
+        "stopPct": 3.83
+      },
+      {
+        "symbol": "PLTR",
+        "name": "Palantir Technologies Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 207.04,
+        "entry": 211.18,
+        "stop": 204.1,
+        "stopPct": 3.35
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 398,
+        "entry": 398.4,
+        "stop": 376.72,
+        "stopPct": 5.44
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 89,
+        "close": 256.12,
+        "entry": 260.69,
+        "stop": 249.75,
+        "stopPct": 4.2
+      },
+      {
+        "symbol": "ANET",
+        "name": "Arista Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 230.67,
+        "entry": 232.06,
+        "stop": 226.03,
+        "stopPct": 2.6
+      },
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 496.16,
+        "entry": 502.8,
+        "stop": 488.82,
+        "stopPct": 2.78
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 88,
+        "close": 95.54,
+        "entry": 97.4,
+        "stop": 92.9,
+        "stopPct": 4.62
+      },
+      {
+        "symbol": "RIOT",
+        "name": "Riot Platforms, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 87,
+        "close": 17.55,
+        "entry": 17.34,
+        "stop": 18.37,
+        "stopPct": 5.94
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 87,
+        "close": 445.76,
+        "entry": 459.13,
+        "stop": 437.37,
+        "stopPct": 4.74
+      },
+      {
+        "symbol": "CAVA",
+        "name": "CAVA Group, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 78,
+        "close": 54.99,
+        "entry": 54.53,
+        "stop": 57.17,
+        "stopPct": 4.84
+      }
+    ]
+  },
+  {
+    "date": "2026-12-22",
+    "picks": [
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 80.69,
+        "entry": 81.07,
+        "stop": 79.51,
+        "stopPct": 1.92
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 492.88,
+        "entry": 504.0,
+        "stop": 482.14,
+        "stopPct": 4.34
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 388.59,
+        "entry": 398.4,
+        "stop": 382.51,
+        "stopPct": 3.99
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 282.74,
+        "entry": 287.05,
+        "stop": 279.02,
+        "stopPct": 2.8
+      },
+      {
+        "symbol": "TOST",
+        "name": "Toast, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 33.21,
+        "entry": 33.65,
+        "stop": 32.83,
+        "stopPct": 2.44
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 98,
+        "close": 34.02,
+        "entry": 34.27,
+        "stop": 33.15,
+        "stopPct": 3.27
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 35.16,
+        "entry": 35.35,
+        "stop": 33.22,
+        "stopPct": 6.03
+      },
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 96,
+        "close": 497.6,
+        "entry": 504.16,
+        "stop": 488.33,
+        "stopPct": 3.14
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 253.46,
+        "entry": 257.14,
+        "stop": 249.15,
+        "stopPct": 3.11
+      },
+      {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 43.24,
+        "entry": 43.5,
+        "stop": 42.12,
+        "stopPct": 3.17
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 93,
+        "close": 75.43,
+        "entry": 78.16,
+        "stop": 74.72,
+        "stopPct": 4.4
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 93,
+        "close": 196.73,
+        "entry": 197.6,
+        "stop": 192.52,
+        "stopPct": 2.57
+      },
+      {
+        "symbol": "MP",
+        "name": "MP Materials Corp.",
+        "strategy": "EP_RADAR",
+        "side": "LONG",
+        "score": 92,
+        "close": 40.83,
+        "entry": 42.48,
+        "stop": 37.48,
+        "stopPct": 11.77
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 176.01,
+        "entry": 177.55,
+        "stop": 170.52,
+        "stopPct": 3.96
+      },
+      {
+        "symbol": "ANET",
+        "name": "Arista Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 226.3,
+        "entry": 232.06,
+        "stop": 220.52,
+        "stopPct": 4.97
+      },
+      {
+        "symbol": "NTAP",
+        "name": "NetApp, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 86,
+        "close": 200.26,
+        "entry": 201.27,
+        "stop": 193.79,
+        "stopPct": 3.72
+      },
+      {
+        "symbol": "SNOW",
+        "name": "Snowflake Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 85,
+        "close": 294.59,
+        "entry": 300.79,
+        "stop": 289.4,
+        "stopPct": 3.79
+      }
+    ]
+  }
 ]

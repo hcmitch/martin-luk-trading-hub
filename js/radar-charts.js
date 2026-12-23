@@ -287,7 +287,8 @@ window.RadarCharts = (function () {
 
   /* ---------------------------------------------------------
      Interactive JdK Relative Rotation Graph (RRG — 板塊輪動圖)
-     Tracks 3-trading-day (or 5-day) movement across 4 quadrants
+     Smart Outlier-Resistant Auto-Zoom + Large Readable Fonts
+     + Anti-Collision Label De-Overlap
      --------------------------------------------------------- */
   function renderRRGChart(items, opts, containerId, infoId) {
     const container = document.getElementById(containerId);
@@ -297,155 +298,231 @@ window.RadarCharts = (function () {
       return;
     }
 
-    const trailDays = opts.trailDays || 3; // 3-trading-day trail = 4 points (T-3 -> T-2 -> T-1 -> T0)
+    const trailDays = opts.trailDays || 3;
     const ptCount = trailDays + 1;
     const selectedSym = opts.highlightSym || null;
+    const autoZoom = opts.autoZoom !== false; // Default ON: zooms tightly on the core cluster!
 
-    // Collect coordinates within active trail to auto-scale symmetrically around 100
-    let maxDevX = 6.5, maxDevY = 6.5;
-    const slicedItems = items.map((it) => {
-      const tr = (it.trail || []).slice(-ptCount);
-      tr.forEach((pt) => {
-        maxDevX = Math.max(maxDevX, Math.abs(pt.x - 100) + 1.8);
-        maxDevY = Math.max(maxDevY, Math.abs(pt.y - 100) + 1.8);
+    const slicedItems = items.map((it) => ({
+      ...it,
+      activeTrail: (it.trail || []).slice(-ptCount)
+    }));
+
+    // Collect all x/y values to calculate smart tight bounds
+    const allXs = [];
+    const allYs = [];
+    slicedItems.forEach((it) => {
+      it.activeTrail.forEach((pt) => {
+        allXs.push(pt.x);
+        allYs.push(pt.y);
       });
-      return { ...it, activeTrail: tr };
     });
 
-    const spanX = Math.min(20, Math.ceil(maxDevX / 2.5) * 2.5);
-    const spanY = Math.min(20, Math.ceil(maxDevY / 2.5) * 2.5);
-    const minX = 100 - spanX, maxX = 100 + spanX;
-    const minY = 100 - spanY, maxY = 100 + spanY;
+    function percentile(arr, p) {
+      const s = [...arr].sort((a, b) => a - b);
+      const idx = Math.max(0, Math.min(s.length - 1, Math.floor((s.length - 1) * p)));
+      return s[idx];
+    }
 
-    const w = 860, h = 540;
-    const padL = 56, padR = 26, padT = 26, padB = 44;
+    let minX, maxX, minY, maxY;
+    if (autoZoom && allXs.length >= 6) {
+      // Ignore single extreme outliers (e.g. IBIT at 87 when 18 other ETFs sit in 96..105)
+      const loX = Math.min(97.8, percentile(allXs, 0.08));
+      const hiX = Math.max(102.2, percentile(allXs, 0.96));
+      const loY = Math.min(97.5, percentile(allYs, 0.06));
+      const hiY = Math.max(102.5, percentile(allYs, 0.96));
+      const padX = Math.max(1.2, (hiX - loX) * 0.16);
+      const padY = Math.max(1.2, (hiY - loY) * 0.18);
+      minX = Math.floor((loX - padX) * 2) / 2;
+      maxX = Math.ceil((hiX + padX) * 2) / 2;
+      minY = Math.floor((loY - padY) * 2) / 2;
+      maxY = Math.ceil((hiY + padY) * 2) / 2;
+      // Ensure (100, 100) crosshair stays nicely visible inside plot
+      minX = Math.min(minX, 98.5);
+      maxX = Math.max(maxX, 101.5);
+      minY = Math.min(minY, 98.5);
+      maxY = Math.max(maxY, 101.5);
+    } else {
+      const loX = Math.min(97, ...allXs);
+      const hiX = Math.max(103, ...allXs);
+      const loY = Math.min(97, ...allYs);
+      const hiY = Math.max(103, ...allYs);
+      minX = Math.floor(loX - 1.5);
+      maxX = Math.ceil(hiX + 1.5);
+      minY = Math.floor(loY - 1.5);
+      maxY = Math.ceil(hiY + 1.5);
+    }
+
+    // Tighter viewBox (720 x 520) -> ~35% larger, much sharper text on desktop & iPhone!
+    const w = 720, h = 520;
+    const padL = 52, padR = 22, padT = 22, padB = 42;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
 
-    const xAt = (v) => padL + ((v - minX) / (maxX - minX)) * plotW;
-    const yAt = (v) => padT + ((maxY - v) / (maxY - minY)) * plotH;
-    const cx = xAt(100), cy = yAt(100);
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const xAt = (v) => padL + ((clamp(v, minX + 0.15, maxX - 0.15) - minX) / Math.max(1, maxX - minX)) * plotW;
+    const yAt = (v) => padT + ((maxY - clamp(v, minY + 0.15, maxY - 0.15)) / Math.max(1, maxY - minY)) * plotH;
+    const cx = padL + ((100 - minX) / Math.max(1, maxX - minX)) * plotW;
+    const cy = padT + ((maxY - 100) / Math.max(1, maxY - minY)) * plotH;
 
     // Quadrant membership lists
     const qMap = { Improving: [], Leading: [], Weakening: [], Lagging: [] };
+    const clippedOutliers = [];
     slicedItems.forEach((it) => {
       if (qMap[it.quadrant]) qMap[it.quadrant].push(it.symbol);
+      const head = it.activeTrail[it.activeTrail.length - 1];
+      if (head && (head.x < minX || head.x > maxX || head.y < minY || head.y > maxY)) {
+        clippedOutliers.push(`${it.symbol} (${head.x}, ${head.y})`);
+      }
     });
 
-    // Grid lines & axis ticks
+    // Clean grid lines & bigger axis ticks
     let gridSvg = "";
-    const stepX = spanX <= 10 ? 2.5 : 5;
-    const stepY = spanY <= 10 ? 2.5 : 5;
-    for (let v = minX; v <= maxX + 0.01; v += stepX) {
-      const gx = xAt(v);
+    const rangeX = maxX - minX;
+    const rangeY = maxY - minY;
+    const stepX = rangeX <= 8 ? 1 : rangeX <= 16 ? 2 : 5;
+    const stepY = rangeY <= 8 ? 1 : rangeY <= 16 ? 2 : 5;
+
+    for (let v = Math.ceil(minX / stepX) * stepX; v <= maxX; v += stepX) {
+      const gx = padL + ((v - minX) / rangeX) * plotW;
       gridSvg += `<line x1="${gx.toFixed(1)}" y1="${padT}" x2="${gx.toFixed(1)}" y2="${h - padB}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />`;
-      gridSvg += `<text x="${gx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace">${v.toFixed(1)}</text>`;
+      gridSvg += `<text x="${gx.toFixed(1)}" y="${h - padB + 17}" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="monospace">${v.toFixed(v % 1 === 0 ? 0 : 1)}</text>`;
     }
-    for (let v = minY; v <= maxY + 0.01; v += stepY) {
-      const gy = yAt(v);
+    for (let v = Math.ceil(minY / stepY) * stepY; v <= maxY; v += stepY) {
+      const gy = padT + ((maxY - v) / rangeY) * plotH;
       gridSvg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${w - padR}" y2="${gy.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />`;
-      gridSvg += `<text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="10" font-family="monospace">${v.toFixed(1)}</text>`;
+      gridSvg += `<text x="${padL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="11.5" font-family="monospace">${v.toFixed(v % 1 === 0 ? 0 : 1)}</text>`;
     }
 
-    // Corner Quadrant Summary Boxes
-    function qBox(x, y, titleEn, titleZh, syms, alignRight = false) {
-      const listStr = syms.length ? syms.join(" ") : "—";
-      // Wrap listStr if long
-      const line1 = listStr.length > 34 ? listStr.slice(0, 34) : listStr;
-      const line2 = listStr.length > 34 ? listStr.slice(34, 68) : "";
-      const bw = Math.min(265, Math.max(122, Math.max(line1.length, 12) * 6.8 + 20));
-      const bh = line2 ? 54 : 42;
-      const bx = alignRight ? x - bw : x;
-      const tx = alignRight ? x - 10 : bx + 10;
+    // Subtle corner quadrant headers (no oversized boxes blocking arrows!)
+    function cornerLabel(x, y, titleEn, titleZh, syms, alignRight = false) {
       const anchor = alignRight ? "end" : "start";
+      const countTxt = syms.length ? `(${syms.length})` : "";
+      const preview = syms.length ? syms.slice(0, 6).join(" ") + (syms.length > 6 ? " …" : "") : "—";
       return `
-        <g>
-          <rect x="${bx.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="7" fill="rgba(11,13,18,0.78)" stroke="rgba(255,255,255,0.12)" />
-          <text x="${tx.toFixed(1)}" y="${(y + 15).toFixed(1)}" text-anchor="${anchor}" fill="#e2e8f0" font-size="11" font-weight="800" font-family="sans-serif">${titleEn} · ${titleZh}</text>
-          <text x="${tx.toFixed(1)}" y="${(y + 31).toFixed(1)}" text-anchor="${anchor}" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">${line1}</text>
-          ${line2 ? `<text x="${tx.toFixed(1)}" y="${(y + 44).toFixed(1)}" text-anchor="${anchor}" fill="#94a3b8" font-size="9.5" font-weight="700" font-family="monospace">${line2}</text>` : ""}
+        <g style="pointer-events:none;">
+          <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" fill="rgba(241,245,249,0.85)" font-size="13" font-weight="800" font-family="sans-serif">${titleEn} · ${titleZh} ${countTxt}</text>
+          <text x="${x.toFixed(1)}" y="${(y + 15).toFixed(1)}" text-anchor="${anchor}" fill="rgba(148,163,184,0.85)" font-size="10.5" font-weight="600" font-family="monospace">${preview}</text>
         </g>
       `;
     }
 
-    // Build trails & arrow heads
+    // Compute raw head positions + initial label positions, then run anti-collision de-overlap!
+    const nodes = slicedItems
+      .filter((it) => it.activeTrail && it.activeTrail.length >= 2)
+      .map((it, idx) => {
+        const pts = it.activeTrail.map((p) => [xAt(p.x), yAt(p.y)]);
+        const head = pts[pts.length - 1];
+        const prev = pts[pts.length - 2];
+        const dx = head[0] - prev[0];
+        const dy = head[1] - prev[1];
+        const isOutlier = (it.activeTrail[it.activeTrail.length - 1].x < minX || it.activeTrail[it.activeTrail.length - 1].x > maxX || it.activeTrail[it.activeTrail.length - 1].y < minY || it.activeTrail[it.activeTrail.length - 1].y > maxY);
+        return {
+          it, idx, pts, head, isOutlier,
+          lx: clamp(head[0] + (dx >= 0 ? 12 : -12), padL + 28, w - padR - 28),
+          ly: clamp(head[1] + (dy >= 0 ? 15 : -10), padT + 34, h - padB - 28)
+        };
+      });
+
+    // Gentle iterative label repulsion so overlapping ETF labels spread cleanly
+    for (let iter = 0; iter < 18; iter++) {
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j];
+          const dx = b.lx - a.lx;
+          const dy = b.ly - a.ly;
+          const minDx = 44, minDy = 17;
+          if (Math.abs(dx) < minDx && Math.abs(dy) < minDy) {
+            const pushY = (minDy - Math.abs(dy)) * 0.55;
+            const pushX = (minDx - Math.abs(dx)) * 0.18;
+            if (dy >= 0) { a.ly -= pushY; b.ly += pushY; } else { a.ly += pushY; b.ly -= pushY; }
+            if (dx >= 0) { a.lx -= pushX; b.lx += pushX; } else { a.lx += pushX; b.lx -= pushX; }
+            a.lx = clamp(a.lx, padL + 28, w - padR - 28);
+            b.lx = clamp(b.lx, padL + 28, w - padR - 28);
+            a.ly = clamp(a.ly, padT + 34, h - padB - 24);
+            b.ly = clamp(b.ly, padT + 34, h - padB - 24);
+          }
+        }
+      }
+    }
+
     let defsSvg = "<defs>";
     let trailsSvg = "";
 
-    slicedItems.forEach((it, idx) => {
-      const tr = it.activeTrail;
-      if (!tr || tr.length < 2) return;
+    nodes.forEach((nd) => {
+      const { it, idx, pts, head, lx, ly, isOutlier } = nd;
       const col = it.color || "#38bdf8";
       const mid = `rrg-arr-${idx}`;
-      defsSvg += `<marker id="${mid}" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><polygon points="0 0.8, 6.5 3.5, 0 6.2" fill="${col}" /></marker>`;
+      defsSvg += `<marker id="${mid}" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon points="0 1, 7.2 4, 0 7" fill="${col}" /></marker>`;
 
       const isDim = selectedSym && selectedSym !== it.symbol;
       const isHi = selectedSym && selectedSym === it.symbol;
-      const op = isDim ? 0.14 : 1;
-      const sw = isHi ? 3.2 : 1.9;
+      const op = isDim ? 0.13 : 1;
+      const sw = isHi ? 3.8 : 2.5;
 
-      const pts = tr.map((p) => [xAt(p.x), yAt(p.y)]);
-      const head = pts[pts.length - 1];
-      const prev = pts[pts.length - 2];
-
-      // Draw polyline up to head with arrowhead on last segment
       const linePts = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
       let dotsSvg = "";
       pts.forEach((pt, pi) => {
         if (pi < pts.length - 1) {
-          dotsSvg += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${pi === 0 ? 2.2 : 2.8}" fill="${col}" fill-opacity="0.65" />`;
+          dotsSvg += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="${pi === 0 ? 2.6 : 3.4}" fill="${col}" fill-opacity="0.7" />`;
         }
       });
 
-      // Slight offset label from head away from previous point to reduce overlap
-      const dx = head[0] - prev[0];
-      const dy = head[1] - prev[1];
-      const lblX = head[0] + (dx >= 0 ? 9 : -9);
-      const lblY = head[1] + (dy >= 0 ? 12 : -7);
-      const anchor = dx >= 0 ? "start" : "end";
+      // Subtle leader line if label moved far from dot
+      const distLbl = Math.hypot(lx - head[0], ly - head[1]);
+      const leader = distLbl > 20
+        ? `<line x1="${head[0].toFixed(1)}" y1="${head[1].toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly - 4).toFixed(1)}" stroke="${col}" stroke-opacity="0.4" stroke-width="1" />`
+        : "";
+
+      const lblText = isOutlier ? `${it.symbol}*` : it.symbol;
 
       trailsSvg += `
         <g class="rrg-node" data-sym="${it.symbol}" style="cursor:pointer;opacity:${op};transition:opacity 0.14s ease;">
           <polyline fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" marker-end="url(#${mid})" />
           ${dotsSvg}
-          <circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${isHi ? 5.5 : 4.2}" fill="${col}" stroke="#0b0d12" stroke-width="1.3" />
-          <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${anchor}" fill="${col}" font-size="${isHi ? 12 : 10.2}" font-weight="800" font-family="monospace" paint-order="stroke" stroke="#0b0d12" stroke-width="3">${it.symbol}</text>
+          <circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${isHi ? 6.5 : 5}" fill="${col}" stroke="#0b0d12" stroke-width="1.5" />
+          ${leader}
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="${col}" font-size="${isHi ? 14.5 : 12.8}" font-weight="800" font-family="monospace" paint-order="stroke" stroke="#0b0d12" stroke-width="4">${lblText}</text>
         </g>
       `;
     });
     defsSvg += "</defs>";
 
+    const outlierNote = clippedOutliers.length > 0
+      ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-top:6px;">* 系統已自動縮放聚焦核心密集區；極端離群板塊固定顯示於邊緣：<strong>${clippedOutliers.join(" · ")}</strong>（可按上方「全景」查看完整座標）</div>`
+      : "";
+
     container.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;background:#0c0f15;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
         ${defsSvg}
         <!-- 4 Soft Tinted Quadrants -->
-        <rect x="${padL}" y="${padT}" width="${(cx - padL).toFixed(1)}" height="${(cy - padT).toFixed(1)}" fill="rgba(59,130,246,0.085)" />
-        <rect x="${cx.toFixed(1)}" y="${padT}" width="${(w - padR - cx).toFixed(1)}" height="${(cy - padT).toFixed(1)}" fill="rgba(34,197,94,0.095)" />
-        <rect x="${padL}" y="${cy.toFixed(1)}" width="${(cx - padL).toFixed(1)}" height="${(h - padB - cy).toFixed(1)}" fill="rgba(239,68,68,0.085)" />
-        <rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${(w - padR - cx).toFixed(1)}" height="${(h - padB - cy).toFixed(1)}" fill="rgba(234,179,8,0.085)" />
+        <rect x="${padL}" y="${padT}" width="${Math.max(0, cx - padL).toFixed(1)}" height="${Math.max(0, cy - padT).toFixed(1)}" fill="rgba(59,130,246,0.085)" />
+        <rect x="${cx.toFixed(1)}" y="${padT}" width="${Math.max(0, w - padR - cx).toFixed(1)}" height="${Math.max(0, cy - padT).toFixed(1)}" fill="rgba(34,197,94,0.095)" />
+        <rect x="${padL}" y="${cy.toFixed(1)}" width="${Math.max(0, cx - padL).toFixed(1)}" height="${Math.max(0, h - padB - cy).toFixed(1)}" fill="rgba(239,68,68,0.085)" />
+        <rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${Math.max(0, w - padR - cx).toFixed(1)}" height="${Math.max(0, h - padB - cy).toFixed(1)}" fill="rgba(234,179,8,0.085)" />
 
         ${gridSvg}
 
         <!-- Center Crosshairs at (100, 100) -->
-        <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${h - padB}" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" />
-        <line x1="${padL}" y1="${cy.toFixed(1)}" x2="${w - padR}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.38)" stroke-width="1.2" />
+        <line x1="${cx.toFixed(1)}" y1="${padT}" x2="${cx.toFixed(1)}" y2="${h - padB}" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" />
+        <line x1="${padL}" y1="${cy.toFixed(1)}" x2="${w - padR}" y2="${cy.toFixed(1)}" stroke="rgba(255,255,255,0.42)" stroke-width="1.3" />
 
-        <!-- Quadrant Summary Boxes -->
-        ${qBox(padL + 10, padT + 10, "Improving", "轉強", qMap.Improving, false)}
-        ${qBox(w - padR - 10, padT + 10, "Leading", "領先", qMap.Leading, true)}
-        ${qBox(padL + 10, h - padB - 54, "Lagging", "落後", qMap.Lagging, false)}
-        ${qBox(w - padR - 10, h - padB - 54, "Weakening", "轉弱", qMap.Weakening, true)}
+        <!-- Clean Corner Quadrant Headers -->
+        ${cornerLabel(padL + 10, padT + 18, "Improving", "轉強", qMap.Improving, false)}
+        ${cornerLabel(w - padR - 10, padT + 18, "Leading", "領先", qMap.Leading, true)}
+        ${cornerLabel(padL + 10, h - padB - 24, "Lagging", "落後", qMap.Lagging, false)}
+        ${cornerLabel(w - padR - 10, h - padB - 24, "Weakening", "轉弱", qMap.Weakening, true)}
 
         <!-- Trails -->
         ${trailsSvg}
 
         <!-- Axis Titles -->
-        <text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">JdK RS-Ratio (相對強度) →</text>
-        <text x="15" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" transform="rotate(-90 15 ${(padT + plotH / 2).toFixed(1)})">JdK RS-Momentum (相對動能) →</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${h - 7}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">JdK RS-Ratio (相對強度) →</text>
+        <text x="15" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700" transform="rotate(-90 15 ${(padT + plotH / 2).toFixed(1)})">JdK RS-Momentum (相對動能) →</text>
       </svg>
+      ${outlierNote}
     `;
 
-    // Interactive hover & click
     function describeItem(it) {
       if (!infoEl || !it) return;
       const tr = it.activeTrail;
@@ -457,7 +534,7 @@ window.RadarCharts = (function () {
         <strong style="color:${it.color};" class="mono">${it.symbol}</strong>
         <span>${it.label}</span>
         <span class="badge b-muted">${it.quadrant}</span>
-        <span class="mono">近${trailDays}日軌跡: ${pathTxt}</span>
+        <span class="mono">近${trailDays}日: ${pathTxt}</span>
         <span class="mono ${(last.x - first.x) >= 0 ? "text-emerald" : "text-crimson"}">ΔRatio ${dx >= 0 ? "+" : ""}${dx}</span>
         <span class="mono ${(last.y - first.y) >= 0 ? "text-emerald" : "text-crimson"}">ΔMom ${dy >= 0 ? "+" : ""}${dy}</span>
       `;
@@ -470,8 +547,7 @@ window.RadarCharts = (function () {
 
     container.querySelectorAll(".rrg-node").forEach((node) => {
       node.addEventListener("mouseenter", () => {
-        const sym = node.dataset.sym;
-        const obj = slicedItems.find((x) => x.symbol === sym);
+        const obj = slicedItems.find((x) => x.symbol === node.dataset.sym);
         describeItem(obj);
       });
       node.addEventListener("click", () => {

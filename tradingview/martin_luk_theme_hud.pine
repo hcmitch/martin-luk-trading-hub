@@ -1,0 +1,185 @@
+//@version=6
+indicator("Martin Luk × Qullamaggie — 板塊 / 子板塊 / 概念 HUD", shorttitle="ML Theme HUD", overlay=true, max_bars_back=250)
+
+// =============================================================================
+// Settings (可按需要喺設定自由開關)
+// =============================================================================
+grpDisplay = "HUD 顯示設定"
+hudPosIn   = input.string("Top Right", "面板位置", options=["Top Right", "Bottom Right", "Top Left", "Bottom Left"], group=grpDisplay)
+hudSizeIn  = input.string("Small", "字體大小", options=["Tiny", "Small", "Normal"], group=grpDisplay)
+showStats  = input.bool(true, "同時顯示 ADR%(20) 與均線距離（Martin Luk 核心數據）", group=grpDisplay)
+showEmas   = input.bool(false, "順便喺圖表畫出 9 / 21 / 50 EMA（慳指標配額）", group=grpDisplay)
+
+// =============================================================================
+// Hot Concept / Sub-Sector Database (200+ 美股動能領袖 · 可隨時自行加代號)
+// =============================================================================
+var array<string> g_memory    = array.from("MU", "WDC", "STX", "SNDK", "PSTG", "NTAP", "SMCI", "DELL", "HPE")
+var array<string> g_optical   = array.from("COHR", "LITE", "AAOI", "GLW", "FN", "ANET", "CRDO", "ALAB", "CLS", "CIEN", "POET")
+var array<string> g_aisemis   = array.from("NVDA", "AVGO", "AMD", "TSM", "ARM", "MRVL", "ASML", "KLAC", "LRCX", "AMAT", "MPWR", "CAMT", "ONTO", "ACLS", "RMBS", "SITM", "TER", "QCOM", "INTC", "TXN", "ON")
+var array<string> g_cyber     = array.from("CRWD", "PANW", "NET", "ZS", "FTNT", "S", "CYBR", "OKTA")
+var array<string> g_aisoft    = array.from("PLTR", "APP", "DDOG", "SNOW", "MDB", "GTLB", "IOT", "DUOL", "DOCU", "NOW", "CRM", "HUBS", "CFLT", "ESTC", "PATH", "AI", "SOUN", "BBAI", "MNDY", "TEAM", "TWLO", "SAP", "TTD")
+var array<string> g_nuclear   = array.from("VST", "CEG", "GEV", "OKLO", "SMR", "CCJ", "LEU", "UEC", "NXE", "DNN", "TLN", "NRG")
+var array<string> g_powergrid = array.from("VRT", "FIX", "PWR", "ETN", "EME", "MOD")
+var array<string> g_quantum   = array.from("IONQ", "RGTI", "QBTS", "QUBT")
+var array<string> g_space     = array.from("RKLB", "ASTS", "LUNR", "RDW", "PL", "AVAV", "KTOS", "ACHR", "JOBY", "AXON", "LMT", "LDOS")
+var array<string> g_crypto    = array.from("COIN", "MSTR", "HOOD", "IREN", "CLSK", "WULF", "CIFR", "MARA", "RIOT", "HUT", "CORZ")
+var array<string> g_fintech   = array.from("SOFI", "AFRM", "NU", "UPST", "TOST", "XYZ", "PYPL", "FUTU", "TIGR", "IBKR")
+var array<string> g_metals    = array.from("GLD", "SLV", "GDX", "NEM", "AEM", "PAAS", "AG", "HL", "FCX", "SCCO", "MP")
+var array<string> g_bigtech   = array.from("AAPL", "MSFT", "GOOGL", "GOOG", "AMZN", "META", "ORCL", "NFLX", "SPOT", "SHOP", "MELI", "SE", "RDDT", "RBLX", "UBER", "LYFT", "DASH", "PINS", "SNAP")
+var array<string> g_evrobo    = array.from("TSLA", "RIVN", "XPEV", "LI", "NIO", "SYM", "SERV", "RR", "CVNA", "GRAB")
+var array<string> g_biotech   = array.from("LLY", "NVO", "HIMS", "TMDX", "ISRG", "TEM", "VKTX", "ALNY", "INSM", "PCVX", "CRNX", "RXRX")
+var array<string> g_consumer  = array.from("CAVA", "BROS", "CELH", "ELF", "ONON", "DECK", "BIRK", "LULU", "DKNG", "FLUT", "ABNB")
+var array<string> g_solar     = array.from("FSLR", "ENPH", "NXT")
+var array<string> g_etfs      = array.from("SPY", "QQQ", "IWM", "SMH", "SOXX", "XLK", "IGV", "CIBR", "URA", "XLF", "XLI", "XLE", "XLV", "XBI")
+
+getConceptInfo(string sym) =>
+    string sub = "一般個股 / 未分類"
+    string theme = "— (參考上方行業)"
+    if array.includes(g_memory, sym)
+        sub := "硬件 / 數據中心基礎設施"
+        theme := "儲存與記憶體 (Memory & Storage)"
+    else if array.includes(g_optical, sym)
+        sub := "AI 基建 / 網絡設備"
+        theme := "光通訊與高速互連 (Optical)"
+    else if array.includes(g_aisemis, sym)
+        sub := "半導體 / 晶片與設備"
+        theme := "AI 晶片與半導體設備"
+    else if array.includes(g_cyber, sym)
+        sub := "企業軟件 / 資訊安全"
+        theme := "網絡安全 (Cybersecurity)"
+    else if array.includes(g_aisoft, sym)
+        sub := "雲端 / 企業應用軟件"
+        theme := "AI 軟件與數據平台 (AI SaaS)"
+    else if array.includes(g_nuclear, sym)
+        sub := "公用事業 / 核能與鈾礦"
+        theme := "AI 電力與核電概念 (Nuclear)"
+    else if array.includes(g_powergrid, sym)
+        sub := "工業 / 數據中心電力散熱"
+        theme := "AI 電網與液冷散熱基建"
+    else if array.includes(g_quantum, sym)
+        sub := "前沿運算科技"
+        theme := "量子計算 (Quantum)"
+    else if array.includes(g_space, sym)
+        sub := "航太 / 國防科技"
+        theme := "太空、無人機與低空經濟"
+    else if array.includes(g_crypto, sym)
+        sub := "數碼資產 / 算力礦企"
+        theme := "加密貨幣概念 (Crypto)"
+    else if array.includes(g_fintech, sym)
+        sub := "金融服務 / 支付與券商"
+        theme := "金融科技 (Fintech)"
+    else if array.includes(g_metals, sym)
+        sub := "大宗商品 / 貴金屬與礦業"
+        theme := "黃金、白銀、銅與稀土"
+    else if array.includes(g_bigtech, sym)
+        sub := "互聯網 / 平台經濟"
+        theme := "大型科技與數碼平台"
+    else if array.includes(g_evrobo, sym)
+        sub := "汽車 / 自動化"
+        theme := "電動車、自駕與機械人"
+    else if array.includes(g_biotech, sym)
+        sub := "醫療保健 / 創新藥械"
+        theme := "醫療科技、AI診斷與生技"
+    else if array.includes(g_consumer, sym)
+        sub := "非必需消費 / 餐飲潮流"
+        theme := "高成長消費品牌"
+    else if array.includes(g_solar, sym)
+        sub := "再生能源"
+        theme := "太陽能與儲能"
+    else if array.includes(g_etfs, sym)
+        sub := "指數 / 板塊 ETF"
+        theme := "大盤與宏觀板塊基準"
+    [sub, theme]
+
+// =============================================================================
+// Daily Metrics (ADR% 20D, EMAs, Relative Volume — always calculated on Daily)
+// =============================================================================
+[dClose, dEma9, dEma21, dEma50, dAdr20, dRvol] = request.security(
+    syminfo.tickerid,
+    "D",
+    [
+        close,
+        ta.ema(close, 9),
+        ta.ema(close, 21),
+        ta.ema(close, 50),
+        ta.sma((high / math.max(low, 0.0001) - 1.0) * 100.0, 20),
+        volume / math.max(ta.sma(volume, 20), 1.0)
+    ],
+    lookahead=barmerge.lookahead_off
+)
+
+// Optional clean 9 / 21 / 50 EMA plot
+plot(showEmas ? ta.ema(close, 9)  : na, "9 EMA",  color=color.new(#38bdf8, 15), linewidth=1)
+plot(showEmas ? ta.ema(close, 21) : na, "21 EMA", color=color.new(#a78bfa, 15), linewidth=1)
+plot(showEmas ? ta.ema(close, 50) : na, "50 EMA", color=color.new(#fb923c, 15), linewidth=2)
+
+// =============================================================================
+// Minimalist Top-Right HUD Table
+// =============================================================================
+tblPos = switch hudPosIn
+    "Top Right"    => position.top_right
+    "Bottom Right" => position.bottom_right
+    "Top Left"     => position.top_left
+    => position.bottom_left
+
+txtSize = switch hudSizeIn
+    "Tiny"   => size.tiny
+    "Normal" => size.normal
+    => size.small
+
+var table hud = table.new(tblPos, 2, 7, bgcolor=color.new(#0f131b, 12), border_color=color.new(#ffffff, 84), border_width=1, frame_color=color.new(#ffffff, 78), frame_width=1)
+
+if barstate.islast
+    string tkr = syminfo.ticker
+    string secRaw = str.length(syminfo.sector) > 0 ? syminfo.sector : "ETF / Index"
+    string indRaw = str.length(syminfo.industry) > 0 ? syminfo.industry : "—"
+    [subCat, hotConcept] = getConceptInfo(tkr)
+
+    color cLabel = #8b98ad
+    color cVal   = #f1f5f9
+    color cHead  = color.new(#1b2230, 5)
+    color cUp    = #22c55e
+    color cDown  = #ef4444
+    color cWarn  = #eab308
+
+    // Row 0: Header
+    table.cell(hud, 0, 0, tkr + " · 主題定位", text_color=cVal, bgcolor=cHead, text_size=txtSize, text_halign=text.align_left)
+    table.cell(hud, 1, 0, "ML × Q", text_color=cLabel, bgcolor=cHead, text_size=txtSize, text_halign=text.align_right)
+
+    // Row 1: TradingView Sector
+    table.cell(hud, 0, 1, "大板塊 (Sector)", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+    table.cell(hud, 1, 1, secRaw, text_color=cVal, text_size=txtSize, text_halign=text.align_right)
+
+    // Row 2: TradingView Industry
+    table.cell(hud, 0, 2, "細分行業 (Industry)", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+    table.cell(hud, 1, 2, indRaw, text_color=cVal, text_size=txtSize, text_halign=text.align_right)
+
+    // Row 3: Sub-sector
+    table.cell(hud, 0, 3, "子板塊分類", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+    table.cell(hud, 1, 3, subCat, text_color=cVal, text_size=txtSize, text_halign=text.align_right)
+
+    // Row 4: Hot Concept / Theme
+    bool hasCustomTheme = not str.contains(hotConcept, "—")
+    table.cell(hud, 0, 4, "熱炒概念 (Theme)", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+    table.cell(hud, 1, 4, hotConcept, text_color=hasCustomTheme ? cUp : cLabel, text_size=txtSize, text_halign=text.align_right)
+
+    if showStats
+        float dist9  = (dClose / math.max(dEma9, 0.0001) - 1.0) * 100.0
+        float dist21 = (dClose / math.max(dEma21, 0.0001) - 1.0) * 100.0
+        string emaState = dClose > dEma50 ? (dClose > dEma21 ? (dClose > dEma9 ? "多頭 (>9/21/50E)" : "回調至 9/21E") : "回踩 50E 區") : "弱勢 (<50E)"
+        color emaCol = dClose > dEma50 ? (dClose > dEma21 ? cUp : cWarn) : cDown
+
+        // Row 5: ADR% & RVol
+        string adrTxt = str.tostring(dAdr20, "#.##") + "%  |  量比 " + str.tostring(dRvol, "#.##") + "x"
+        table.cell(hud, 0, 5, "ADR(20) / 量比", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 5, adrTxt, text_color=dAdr20 >= 5.0 ? cUp : cVal, text_size=txtSize, text_halign=text.align_right)
+
+        // Row 6: EMA Structure & Distance
+        string distTxt = emaState + " (" + (dist9 >= 0 ? "+" : "") + str.tostring(dist9, "#.#") + "% 離9E)"
+        table.cell(hud, 0, 6, "趨勢位置", text_color=cLabel, text_size=txtSize, text_halign=text.align_left)
+        table.cell(hud, 1, 6, distTxt, text_color=emaCol, text_size=txtSize, text_halign=text.align_right)
+    else
+        table.cell(hud, 0, 5, "", text_size=size.tiny)
+        table.cell(hud, 1, 5, "", text_size=size.tiny)
+        table.cell(hud, 0, 6, "", text_size=size.tiny)
+        table.cell(hud, 1, 6, "", text_size=size.tiny)

@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="theme-color" content="#0b0d12" />
   <title>Martin Luk × Qullamaggie 交易實戰中心</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261223" />
 </head>
 <body>
   <div class="app-shell">
@@ -48,7 +48,7 @@
           <span class="nav-tag" id="navWatchlistCount">--</span>
         </button>
         <button class="nav-item" data-tab="themes">
-          <span>熱炒板塊 &amp; 概念</span>
+          <span>熱炒板塊 &amp; 輪動圖</span>
           <span class="nav-tag" id="navThemesCount">14</span>
         </button>
         <button class="nav-item" data-tab="performance">
@@ -107,11 +107,11 @@
       </div>
     </aside>
 
-    <!-- Mobile Top Header -->
+    <!-- Mobile Top Header (iPhone 15 Dynamic Island Safe-Area Ready) -->
     <header class="mobile-header">
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰</button>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">☰ 選單</button>
       <span class="mobile-title">動能交易中心</span>
-      <span class="status-pill" id="mobileStatusPill">--</span>
+      <button class="mobile-refresh-btn" id="mobileRefreshBtn" title="強制刷新最新數據">↻ 刷新</button>
     </header>
 
     <!-- Mobile Overlay Backdrop -->
@@ -137,12 +137,38 @@
       <section id="view-routine" class="view"></section>
       <section id="view-quiz" class="view"></section>
     </main>
+
+    <!-- Mobile Thumb-Friendly Bottom Tab Bar (zero Dynamic Island interference!) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav">
+      <button class="mob-tab active" data-mobtab="watchlist"><span>雷達</span></button>
+      <button class="mob-tab" data-mobtab="themes"><span>板塊輪動</span></button>
+      <button class="mob-tab" data-mobtab="performance"><span>績效</span></button>
+      <button class="mob-tab" data-mobtab="lessons"><span>課程</span></button>
+      <button class="mob-tab" data-mobtab="more"><span>更多 ☰</span></button>
+    </nav>
   </div>
 
-  <script src="data/watchlist-data.js"></script>
-  <script src="js/radar-charts.js"></script>
-  <script src="js/academy-charts.js"></script>
-  <script src="js/academy-data.js"></script>
-  <script src="js/app.js"></script>
+  <!-- Cache-busted dynamic loader so iPhone Safari ALWAYS gets latest daily watchlist-data.js -->
+  <script>
+    (function () {
+      var v = Date.now();
+      var scripts = [
+        "data/watchlist-data.js?v=" + v,
+        "js/radar-charts.js?v=" + v,
+        "js/academy-charts.js?v=" + v,
+        "js/academy-data.js?v=" + v,
+        "js/app.js?v=" + v
+      ];
+      function loadNext(idx) {
+        if (idx >= scripts.length) return;
+        var s = document.createElement("script");
+        s.src = scripts[idx];
+        s.onload = function () { loadNext(idx + 1); };
+        s.onerror = function () { loadNext(idx + 1); };
+        document.body.appendChild(s);
+      }
+      loadNext(0);
+    })();
+  </script>
 </body>
 </html>

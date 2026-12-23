@@ -74,6 +74,7 @@
     selectedThemeId: null,
     rrgMode: "sectors",
     rrgTrailDays: 3,
+    rrgAutoZoom: true,
     rrgHighlight: null,
     perfStrat: "ALL",
     perfStatus: "ALL",
@@ -160,11 +161,9 @@
     document.getElementById("hktClock").textContent = hktStr;
     document.getElementById("etClock").textContent = etStr;
     const p1 = document.getElementById("marketStatusPill");
+    if (p1) { p1.textContent = statusText; p1.className = `status-pill ${statusClass}`; }
     const p2 = document.getElementById("mobileStatusPill");
-    p1.textContent = statusText;
-    p1.className = `status-pill ${statusClass}`;
-    p2.textContent = statusText;
-    p2.className = `status-pill ${statusClass}`;
+    if (p2) { p2.textContent = statusText; p2.className = `status-pill ${statusClass}`; }
     document.getElementById("routineHint").textContent = hint;
   }
 
@@ -233,6 +232,10 @@
 
     document.querySelectorAll(".nav-item").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tabId);
+    });
+    document.querySelectorAll(".mob-tab").forEach((b) => {
+      const m = b.dataset.mobtab;
+      b.classList.toggle("active", m === tabId || (m === "more" && !["watchlist", "themes", "performance", "lessons"].includes(tabId)));
     });
     document.querySelectorAll(".view").forEach((v) => {
       v.classList.toggle("active", v.id === `view-${tabId}`);
@@ -849,8 +852,9 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button class="filter-pill ${radar.rrgMode === "sectors" ? "active" : ""}" data-rrgm="sectors">19 大板塊 ETF</button>
             <button class="filter-pill ${radar.rrgMode === "themes" ? "active" : ""}" data-rrgm="themes">14 大熱炒概念</button>
-            <button class="filter-pill ${radar.rrgTrailDays === 3 ? "active" : ""}" data-rrgd="3">3 日軌跡</button>
-            <button class="filter-pill ${radar.rrgTrailDays === 5 ? "active" : ""}" data-rrgd="5">5 日軌跡</button>
+            <button class="filter-pill ${radar.rrgTrailDays === 3 ? "active" : ""}" data-rrgd="3">3 日</button>
+            <button class="filter-pill ${radar.rrgTrailDays === 5 ? "active" : ""}" data-rrgd="5">5 日</button>
+            <button class="filter-pill ${radar.rrgAutoZoom ? "active" : ""}" id="btnToggleRrgZoom">${radar.rrgAutoZoom ? "自動聚焦" : "全景"}</button>
             ${radar.rrgHighlight ? `<button class="btn btn-ghost btn-sm" id="btnClearRrgHi">顯示全部</button>` : ""}
           </div>
         </div>
@@ -1000,6 +1004,7 @@
       rrgItems,
       {
         trailDays: radar.rrgTrailDays,
+        autoZoom: radar.rrgAutoZoom,
         highlightSym: radar.rrgHighlight,
         onSelect: (sym) => {
           radar.rrgHighlight = radar.rrgHighlight === sym ? null : sym;
@@ -1032,6 +1037,8 @@
       }
       renderThemes();
     }));
+    const zoomBtn = document.getElementById("btnToggleRrgZoom");
+    if (zoomBtn) zoomBtn.addEventListener("click", () => { radar.rrgAutoZoom = !radar.rrgAutoZoom; renderThemes(); });
     const clrRrgBtn = document.getElementById("btnClearRrgHi");
     if (clrRrgBtn) clrRrgBtn.addEventListener("click", () => { radar.rrgHighlight = null; renderThemes(); });
 
@@ -1907,11 +1914,34 @@
       }
     });
 
+    const mobRefresh = document.getElementById("mobileRefreshBtn");
+    if (mobRefresh) {
+      mobRefresh.addEventListener("click", () => {
+        window.location.href = window.location.pathname + "?r=" + Date.now();
+      });
+    }
+    document.querySelectorAll(".mob-tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        const t = b.dataset.mobtab;
+        if (t === "more") {
+          document.getElementById("sidebar").classList.toggle("open");
+          const bd = document.getElementById("mobileBackdrop");
+          if (bd) bd.classList.toggle("open");
+        } else {
+          switchTab(t);
+        }
+      });
+    });
+
     updateClocks();
     setInterval(updateClocks, 1000);
     updateSidebarStats();
     switchTab(academy.activeTab || "watchlist");
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();

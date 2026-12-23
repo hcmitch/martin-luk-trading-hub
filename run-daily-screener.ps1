@@ -89,10 +89,18 @@ $FetchScript = {
 
     $ts = $res.timestamp
     $q  = $res.indicators.quote[0]
+    $metaPrice = $(if ($null -ne $res.meta -and $null -ne $res.meta.regularMarketPrice) { [double]$res.meta.regularMarketPrice } else { 0.0 })
     $bars = New-Object System.Collections.ArrayList
     for ($i = 0; $i -lt $ts.Count; $i++) {
       $o = $q.open[$i]; $h = $q.high[$i]; $l = $q.low[$i]; $c = $q.close[$i]; $v = $q.volume[$i]
-      if ($null -eq $o -or $null -eq $h -or $null -eq $l -or $null -eq $c -or $c -le 0) { continue }
+      # Yahoo Finance often leaves the final bar's close as null at 6PM EST while meta.regularMarketPrice has the exact close!
+      if ($i -eq ($ts.Count - 1) -and $null -eq $c -and $metaPrice -gt 0) {
+        $c = $metaPrice
+        if ($null -eq $o) { $o = $c }
+        if ($null -eq $h -or [double]$h -lt $c) { $h = $c }
+        if ($null -eq $l -or [double]$l -gt $c) { $l = $c }
+      }
+      if ($null -eq $o -or $null -eq $h -or $null -eq $l -or $null -eq $c -or [double]$c -le 0) { continue }
       $dt = [DateTimeOffset]::FromUnixTimeSeconds([long]$ts[$i]).ToOffset([TimeSpan]::FromHours(-5)).ToString("yyyy-MM-dd")
       [void]$bars.Add([PSCustomObject]@{
         d = $dt

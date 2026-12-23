@@ -1,0 +1,29 @@
+name: Daily Watchlist Screener (6PM EST)
+
+on:
+  schedule:
+    # 23:00 UTC = 6:00 PM EST (Winter) / 7:00 PM EDT (Summer), Mon-Fri
+    - cron: '0 23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-watchlist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Daily Qullamaggie x Martin Luk Screener (PowerShell)
+        shell: pwsh
+        run: ./run-daily-screener.ps1
+
+      - name: Commit & Push Updated Watchlist Data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "chore: daily watchlist & themes update ($(date -u +'%Y-%m-%d'))"
+          git push

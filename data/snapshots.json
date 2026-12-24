@@ -1177,5 +1177,186 @@
         "stopPct": 3.79
       }
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "picks": [
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 52.76,
+        "entry": 53.76,
+        "stop": 52.3,
+        "stopPct": 2.72
+      },
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 79.55,
+        "entry": 81.8,
+        "stop": 79.06,
+        "stopPct": 3.35
+      },
+      {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 42.74,
+        "entry": 43.18,
+        "stop": 42.07,
+        "stopPct": 2.57
+      },
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 496.49,
+        "entry": 504.16,
+        "stop": 487.29,
+        "stopPct": 3.35
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 395.37,
+        "entry": 398.4,
+        "stop": 382.63,
+        "stopPct": 3.96
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 98,
+        "close": 76.75,
+        "entry": 77.42,
+        "stop": 74.89,
+        "stopPct": 3.27
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 287.24,
+        "entry": 288.42,
+        "stop": 280.35,
+        "stopPct": 2.8
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 35.2,
+        "entry": 35.54,
+        "stop": 34.74,
+        "stopPct": 2.25
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 168.79,
+        "entry": 174.08,
+        "stop": 167.67,
+        "stopPct": 3.68
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 95,
+        "close": 34.32,
+        "entry": 34.98,
+        "stop": 33.87,
+        "stopPct": 3.17
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 257.07,
+        "entry": 258.46,
+        "stop": 250.22,
+        "stopPct": 3.19
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 496.6,
+        "entry": 504.0,
+        "stop": 488.54,
+        "stopPct": 3.07
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 93,
+        "close": 199.41,
+        "entry": 201.05,
+        "stop": 194.85,
+        "stopPct": 3.08
+      },
+      {
+        "symbol": "NTAP",
+        "name": "NetApp, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 91,
+        "close": 202.83,
+        "entry": 204.78,
+        "stop": 199.4,
+        "stopPct": 2.63
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 178.48,
+        "entry": 179.32,
+        "stop": 172.78,
+        "stopPct": 3.65
+      },
+      {
+        "symbol": "ANET",
+        "name": "Arista Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 231.83,
+        "entry": 232.62,
+        "stop": 223.21,
+        "stopPct": 4.05
+      }
+    ]
   }
 ]

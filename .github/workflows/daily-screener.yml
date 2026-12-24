@@ -2,8 +2,11 @@ name: Daily Watchlist Screener (6PM EST)
 
 on:
   schedule:
-    # 23:00 UTC = 6:00 PM EST (Winter) / 7:00 PM EDT (Summer), Mon-Fri
-    - cron: '0 23 * * 1-5'
+    # Use off-peak minute (:17) to avoid GitHub Actions top-of-hour (:00) cron drops!
+    # 23:17 UTC = 6:17 PM EST (Winter) / 7:17 PM EDT (Summer), Mon-Fri
+    - cron: '17 23 * * 1-5'
+    # Backup slot 55 mins later (00:12 UTC Tue-Sat = 7:12 PM EST Mon-Fri) in case GitHub drops the first slot
+    - cron: '12 0 * * 2-6'
   workflow_dispatch:
 
 permissions:

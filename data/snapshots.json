@@ -1374,26 +1374,15 @@
         "stopPct": 2.99
       },
       {
-        "symbol": "CELH",
-        "name": "Celsius Holdings, Inc.",
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 34.38,
-        "entry": 35.58,
-        "stop": 34.24,
-        "stopPct": 3.77
-      },
-      {
-        "symbol": "GTLB",
-        "name": "GitLab Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 53.01,
-        "entry": 53.82,
-        "stop": 52.54,
-        "stopPct": 2.38
+        "close": 94.35,
+        "entry": 96.43,
+        "stop": 93.29,
+        "stopPct": 3.26
       },
       {
         "symbol": "AVAV",
@@ -1407,15 +1396,15 @@
         "stopPct": 3.17
       },
       {
-        "symbol": "RMBS",
-        "name": "Rambus, Inc.",
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 94.35,
-        "entry": 96.43,
-        "stop": 93.29,
-        "stopPct": 3.26
+        "close": 34.38,
+        "entry": 35.58,
+        "stop": 34.24,
+        "stopPct": 3.77
       },
       {
         "symbol": "IOT",
@@ -1427,6 +1416,17 @@
         "entry": 43.62,
         "stop": 42.57,
         "stopPct": 2.41
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 53.01,
+        "entry": 53.82,
+        "stop": 52.54,
+        "stopPct": 2.38
       },
       {
         "symbol": "TTD",
@@ -1451,6 +1451,17 @@
         "stopPct": 2.85
       },
       {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 505.65,
+        "entry": 510.19,
+        "stop": 495.41,
+        "stopPct": 2.9
+      },
+      {
         "symbol": "NET",
         "name": "Cloudflare, Inc.",
         "strategy": "QULLA_BREAKOUT",
@@ -1471,17 +1482,6 @@
         "entry": 204.7,
         "stop": 199.29,
         "stopPct": 2.64
-      },
-      {
-        "symbol": "APP",
-        "name": "Applovin Corporation",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 505.65,
-        "entry": 510.19,
-        "stop": 495.41,
-        "stopPct": 2.9
       },
       {
         "symbol": "PANW",
@@ -1517,15 +1517,15 @@
         "stopPct": 3.21
       },
       {
-        "symbol": "RBLX",
-        "name": "Roblox Corporation",
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 91,
-        "close": 77.61,
-        "entry": 78.36,
-        "stop": 76.56,
-        "stopPct": 2.3
+        "close": 289.42,
+        "entry": 294.16,
+        "stop": 287.66,
+        "stopPct": 2.21
       },
       {
         "symbol": "OKTA",

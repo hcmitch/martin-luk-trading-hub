@@ -1363,17 +1363,6 @@
     "date": "2026-12-24",
     "picks": [
       {
-        "symbol": "GTLB",
-        "name": "GitLab Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 53.01,
-        "entry": 53.82,
-        "stop": 52.54,
-        "stopPct": 2.38
-      },
-      {
         "symbol": "AVAV",
         "name": "AeroVironment, Inc.",
         "strategy": "LUK_PULLBACK",
@@ -1385,6 +1374,17 @@
         "stopPct": 3.17
       },
       {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 53.01,
+        "entry": 53.82,
+        "stop": 52.54,
+        "stopPct": 2.38
+      },
+      {
         "symbol": "CELH",
         "name": "Celsius Holdings, Inc.",
         "strategy": "LUK_PULLBACK",
@@ -1394,17 +1394,6 @@
         "entry": 35.58,
         "stop": 34.24,
         "stopPct": 3.77
-      },
-      {
-        "symbol": "IOT",
-        "name": "Samsara Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 43.14,
-        "entry": 43.62,
-        "stop": 42.57,
-        "stopPct": 2.41
       },
       {
         "symbol": "DUOL",
@@ -1429,6 +1418,17 @@
         "stopPct": 3.26
       },
       {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 43.14,
+        "entry": 43.62,
+        "stop": 42.57,
+        "stopPct": 2.41
+      },
+      {
         "symbol": "TTD",
         "name": "The Trade Desk, Inc.",
         "strategy": "LUK_PULLBACK",
@@ -1451,15 +1451,15 @@
         "stopPct": 2.85
       },
       {
-        "symbol": "NET",
-        "name": "Cloudflare, Inc.",
+        "symbol": "APP",
+        "name": "Applovin Corporation",
         "strategy": "QULLA_BREAKOUT",
         "side": "LONG",
         "score": 94,
-        "close": 396.92,
-        "entry": 400.71,
-        "stop": 392.32,
-        "stopPct": 2.09
+        "close": 505.65,
+        "entry": 510.19,
+        "stop": 495.41,
+        "stopPct": 2.9
       },
       {
         "symbol": "FTNT",
@@ -1473,6 +1473,17 @@
         "stopPct": 2.64
       },
       {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 396.92,
+        "entry": 400.71,
+        "stop": 392.32,
+        "stopPct": 2.09
+      },
+      {
         "symbol": "PANW",
         "name": "Palo Alto Networks, Inc.",
         "strategy": "QULLA_BREAKOUT",
@@ -1482,17 +1493,6 @@
         "entry": 507.42,
         "stop": 495.31,
         "stopPct": 2.39
-      },
-      {
-        "symbol": "APP",
-        "name": "Applovin Corporation",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 505.65,
-        "entry": 510.19,
-        "stop": 495.41,
-        "stopPct": 2.9
       },
       {
         "symbol": "ANET",
@@ -1528,15 +1528,15 @@
         "stopPct": 2.3
       },
       {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
         "strategy": "QULLA_BREAKOUT",
         "side": "LONG",
         "score": 89,
-        "close": 230.47,
-        "entry": 234.06,
-        "stop": 228.74,
-        "stopPct": 2.27
+        "close": 179.99,
+        "entry": 184.68,
+        "stop": 177.97,
+        "stopPct": 3.63
       }
     ]
   }

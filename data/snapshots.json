@@ -1539,5 +1539,186 @@
         "stopPct": 3.63
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "picks": [
+      {
+        "symbol": "IOT",
+        "name": "Samsara Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 43.28,
+        "entry": 43.8,
+        "stop": 42.42,
+        "stopPct": 3.15
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 432.0,
+        "entry": 437.39,
+        "stop": 423.72,
+        "stopPct": 3.13
+      },
+      {
+        "symbol": "PINS",
+        "name": "Pinterest, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 20.51,
+        "entry": 20.57,
+        "stop": 20.01,
+        "stopPct": 2.72
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 52.87,
+        "entry": 53.0,
+        "stop": 51.76,
+        "stopPct": 2.34
+      },
+      {
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 15.24,
+        "entry": 15.43,
+        "stop": 15.02,
+        "stopPct": 2.66
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 97,
+        "close": 175.07,
+        "entry": 179.11,
+        "stop": 171.06,
+        "stopPct": 4.49
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 172.68,
+        "entry": 173.15,
+        "stop": 165.93,
+        "stopPct": 4.17
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 95,
+        "close": 34.83,
+        "entry": 35.11,
+        "stop": 33.77,
+        "stopPct": 3.82
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 94,
+        "close": 1444.68,
+        "entry": 1457.31,
+        "stop": 1404.2,
+        "stopPct": 3.64
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 393.82,
+        "entry": 400.71,
+        "stop": 385.3,
+        "stopPct": 3.85
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 500.11,
+        "entry": 507.42,
+        "stop": 490.94,
+        "stopPct": 3.25
+      },
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 499.06,
+        "entry": 510.19,
+        "stop": 491.5,
+        "stopPct": 3.66
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 93,
+        "close": 202.79,
+        "entry": 204.7,
+        "stop": 198.62,
+        "stopPct": 2.97
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 90,
+        "close": 289.85,
+        "entry": 294.16,
+        "stop": 282.01,
+        "stopPct": 4.13
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 90,
+        "close": 78.48,
+        "entry": 79.7,
+        "stop": 76.02,
+        "stopPct": 4.62
+      },
+      {
+        "symbol": "IONQ",
+        "name": "IonQ, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 85,
+        "close": 29.57,
+        "entry": 28.9,
+        "stop": 30.67,
+        "stopPct": 6.12
+      }
+    ]
   }
 ]

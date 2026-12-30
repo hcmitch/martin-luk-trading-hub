@@ -1720,5 +1720,208 @@
         "stopPct": 6.12
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "picks": [
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 493.94,
+        "entry": 497.76,
+        "stop": 490.52,
+        "stopPct": 1.45
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 177.28,
+        "entry": 178.12,
+        "stop": 172.77,
+        "stopPct": 3.0
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 170.09,
+        "entry": 172.7,
+        "stop": 166.77,
+        "stopPct": 3.43
+      },
+      {
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 93.54,
+        "entry": 94.42,
+        "stop": 92.21,
+        "stopPct": 2.34
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 53.18,
+        "entry": 54.2,
+        "stop": 52.33,
+        "stopPct": 3.45
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 1426.06,
+        "entry": 1440.2,
+        "stop": 1412.17,
+        "stopPct": 1.95
+      },
+      {
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 97.11,
+        "entry": 98.9,
+        "stop": 96.7,
+        "stopPct": 2.22
+      },
+      {
+        "symbol": "NTAP",
+        "name": "NetApp, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 201.59,
+        "entry": 203.12,
+        "stop": 199.41,
+        "stopPct": 1.83
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 95,
+        "close": 36.58,
+        "entry": 36.65,
+        "stop": 34.8,
+        "stopPct": 5.05
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 242.5,
+        "entry": 243.74,
+        "stop": 232.5,
+        "stopPct": 4.61
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 208.01,
+        "entry": 209.9,
+        "stop": 202.89,
+        "stopPct": 3.34
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 78.98,
+        "entry": 79.78,
+        "stop": 77.81,
+        "stopPct": 2.47
+      },
+      {
+        "symbol": "NET",
+        "name": "Cloudflare, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 397.54,
+        "entry": 403.66,
+        "stop": 394.32,
+        "stopPct": 2.31
+      },
+      {
+        "symbol": "PANW",
+        "name": "Palo Alto Networks, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 507.71,
+        "entry": 514.19,
+        "stop": 497.83,
+        "stopPct": 3.18
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 90,
+        "close": 293.71,
+        "entry": 298.48,
+        "stop": 289.9,
+        "stopPct": 2.87
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 89,
+        "close": 248.2,
+        "entry": 246.4,
+        "stop": 258.19,
+        "stopPct": 4.78
+      },
+      {
+        "symbol": "CRWD",
+        "name": "CrowdStrike Holdings, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 88,
+        "close": 263.13,
+        "entry": 267.17,
+        "stop": 259.64,
+        "stopPct": 2.82
+      },
+      {
+        "symbol": "PINS",
+        "name": "Pinterest, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 83,
+        "close": 19.85,
+        "entry": 19.71,
+        "stop": 20.57,
+        "stopPct": 4.36
+      }
+    ]
   }
 ]

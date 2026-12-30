@@ -1,32 +1,62 @@
-name: Daily Watchlist Screener (6PM EST)
+name: Daily Watchlist Screener & Deploy Pages (6PM EST)
 
 on:
   schedule:
-    # Use off-peak minute (:17) to avoid GitHub Actions top-of-hour (:00) cron drops!
+    # Off-peak minutes to avoid GitHub top-of-hour (:00) cron drops
     # 23:17 UTC = 6:17 PM EST (Winter) / 7:17 PM EDT (Summer), Mon-Fri
     - cron: '17 23 * * 1-5'
-    # Backup slot 55 mins later (00:12 UTC Tue-Sat = 7:12 PM EST Mon-Fri) in case GitHub drops the first slot
+    # Backup run: 00:12 UTC Tue-Sat = 7:12 PM EST Mon-Fri
     - cron: '12 0 * * 2-6'
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  update-watchlist:
+  build-and-screen:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Run Daily Qullamaggie x Martin Luk Screener (PowerShell)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: pwsh
         run: ./run-daily-screener.ps1
 
       - name: Commit & Push Updated Watchlist Data
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --staged --quiet || git commit -m "chore: daily watchlist & themes update ($(date -u +'%Y-%m-%d'))"
+          git diff --staged --quiet || git commit -m "chore: daily watchlist & themes update ($(date -u +'%Y-%m-%d')) [skip ci]"
           git push
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build-and-screen
+    steps:
+      - name: Deploy directly to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

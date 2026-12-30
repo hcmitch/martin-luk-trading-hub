@@ -1566,5 +1566,37 @@
     "stop": 1412.17,
     "stopPct": 1.95,
     "reason": "強勢股(RS 80)回調距高點 -7.8%，踩正 9 EMA + 21 EMA 共振區，出現 Inside Day 孕線收窄。"
+  },
+  {
+    "id": "2026-12-29_TMDX_LUK_PULLBACK",
+    "pickDate": "2026-12-29",
+    "symbol": "TMDX",
+    "name": "TransMedics Group, Inc.",
+    "strategy": "LUK_PULLBACK",
+    "side": "LONG",
+    "score": 99,
+    "pickClose": 97.11,
+    "adr": 4.22,
+    "rs": 87,
+    "entry": 98.9,
+    "stop": 96.7,
+    "stopPct": 2.22,
+    "reason": "強勢股(RS 87)回調距高點 -3.2%，踩正 9 EMA + 21 EMA + 高點 AVWAP 共振區，出現 Inside Day 孕線收窄。"
+  },
+  {
+    "id": "2026-12-29_NTAP_LUK_PULLBACK",
+    "pickDate": "2026-12-29",
+    "symbol": "NTAP",
+    "name": "NetApp, Inc.",
+    "strategy": "LUK_PULLBACK",
+    "side": "LONG",
+    "score": 99,
+    "pickClose": 201.59,
+    "adr": 4.33,
+    "rs": 83,
+    "entry": 203.12,
+    "stop": 199.41,
+    "stopPct": 1.83,
+    "reason": "強勢股(RS 83)回調距高點 -3.1%，踩正 9 EMA + 高點 AVWAP 共振區，出現 Inside Day 孕線收窄。"
   }
 ]

@@ -1725,15 +1725,26 @@
     "date": "2026-12-29",
     "picks": [
       {
-        "symbol": "APP",
-        "name": "Applovin Corporation",
+        "symbol": "TMDX",
+        "name": "TransMedics Group, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 493.94,
-        "entry": 497.76,
-        "stop": 490.52,
-        "stopPct": 1.45
+        "close": 97.11,
+        "entry": 98.9,
+        "stop": 96.7,
+        "stopPct": 2.22
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 1426.06,
+        "entry": 1440.2,
+        "stop": 1412.17,
+        "stopPct": 1.95
       },
       {
         "symbol": "SHOP",
@@ -1758,15 +1769,15 @@
         "stopPct": 3.43
       },
       {
-        "symbol": "RMBS",
-        "name": "Rambus, Inc.",
+        "symbol": "NTAP",
+        "name": "NetApp, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 93.54,
-        "entry": 94.42,
-        "stop": 92.21,
-        "stopPct": 2.34
+        "close": 201.59,
+        "entry": 203.12,
+        "stop": 199.41,
+        "stopPct": 1.83
       },
       {
         "symbol": "GTLB",
@@ -1780,37 +1791,26 @@
         "stopPct": 3.45
       },
       {
-        "symbol": "MPWR",
-        "name": "Monolithic Power Systems, Inc.",
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 1426.06,
-        "entry": 1440.2,
-        "stop": 1412.17,
-        "stopPct": 1.95
+        "close": 93.54,
+        "entry": 94.42,
+        "stop": 92.21,
+        "stopPct": 2.34
       },
       {
-        "symbol": "TMDX",
-        "name": "TransMedics Group, Inc.",
+        "symbol": "APP",
+        "name": "Applovin Corporation",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 99,
-        "close": 97.11,
-        "entry": 98.9,
-        "stop": 96.7,
-        "stopPct": 2.22
-      },
-      {
-        "symbol": "NTAP",
-        "name": "NetApp, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 201.59,
-        "entry": 203.12,
-        "stop": 199.41,
-        "stopPct": 1.83
+        "close": 493.94,
+        "entry": 497.76,
+        "stop": 490.52,
+        "stopPct": 1.45
       },
       {
         "symbol": "S",
@@ -1822,28 +1822,6 @@
         "entry": 36.65,
         "stop": 34.8,
         "stopPct": 5.05
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 242.5,
-        "entry": 243.74,
-        "stop": 232.5,
-        "stopPct": 4.61
-      },
-      {
-        "symbol": "FTNT",
-        "name": "Fortinet, Inc.",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 208.01,
-        "entry": 209.9,
-        "stop": 202.89,
-        "stopPct": 3.34
       },
       {
         "symbol": "RBLX",
@@ -1868,6 +1846,17 @@
         "stopPct": 2.31
       },
       {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 208.01,
+        "entry": 209.9,
+        "stop": 202.89,
+        "stopPct": 3.34
+      },
+      {
         "symbol": "PANW",
         "name": "Palo Alto Networks, Inc.",
         "strategy": "QULLA_BREAKOUT",
@@ -1877,6 +1866,17 @@
         "entry": 514.19,
         "stop": 497.83,
         "stopPct": 3.18
+      },
+      {
+        "symbol": "OKTA",
+        "name": "Okta, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 242.5,
+        "entry": 243.74,
+        "stop": 232.5,
+        "stopPct": 4.61
       },
       {
         "symbol": "ZS",

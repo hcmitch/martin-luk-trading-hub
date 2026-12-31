@@ -2,11 +2,12 @@ name: Daily Watchlist Screener & Deploy Pages (6PM EST)
 
 on:
   schedule:
-    # Off-peak minutes to avoid GitHub top-of-hour (:00) cron drops
-    # 23:17 UTC = 6:17 PM EST (Winter) / 7:17 PM EDT (Summer), Mon-Fri
-    - cron: '17 23 * * 1-5'
-    # Backup run: 00:12 UTC Tue-Sat = 7:12 PM EST Mon-Fri
-    - cron: '12 0 * * 2-6'
+    # GitHub free-tier schedule crons often experience 1-5h queue delays.
+    # Starting right after US 4:00 PM EST close (21:13 UTC) ensures the run
+    # completes around 4:15 PM - 7:30 PM EST even during heavy GitHub queue delays!
+    - cron: '13 21 * * 1-5'   # 4:13 PM EST (right after 4PM US market close)
+    - cron: '23 22 * * 1-5'   # 5:23 PM EST
+    - cron: '37 23 * * 1-5'   # 6:37 PM EST
   workflow_dispatch:
   push:
     branches:

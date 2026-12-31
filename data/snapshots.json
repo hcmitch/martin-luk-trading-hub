@@ -1923,5 +1923,175 @@
         "stopPct": 4.36
       }
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "picks": [
+      {
+        "symbol": "APP",
+        "name": "Applovin Corporation",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 495.14,
+        "entry": 507.12,
+        "stop": 490.58,
+        "stopPct": 3.26
+      },
+      {
+        "symbol": "CELH",
+        "name": "Celsius Holdings, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 32.68,
+        "entry": 33.39,
+        "stop": 32.49,
+        "stopPct": 2.7
+      },
+      {
+        "symbol": "DUOL",
+        "name": "Duolingo, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 171.07,
+        "entry": 174.68,
+        "stop": 169.73,
+        "stopPct": 2.83
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 99,
+        "close": 79.05,
+        "entry": 79.78,
+        "stop": 77.65,
+        "stopPct": 2.67
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 433.06,
+        "entry": 441.49,
+        "stop": 427.51,
+        "stopPct": 3.17
+      },
+      {
+        "symbol": "SHOP",
+        "name": "Shopify Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 96,
+        "close": 176.06,
+        "entry": 180.61,
+        "stop": 174.06,
+        "stopPct": 3.63
+      },
+      {
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 95,
+        "close": 92.63,
+        "entry": 94.65,
+        "stop": 91.54,
+        "stopPct": 3.29
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 214.82,
+        "entry": 219.22,
+        "stop": 210.37,
+        "stopPct": 4.04
+      },
+      {
+        "symbol": "MPWR",
+        "name": "Monolithic Power Systems, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 93,
+        "close": 1405.98,
+        "entry": 1447.56,
+        "stop": 1388.04,
+        "stopPct": 4.11
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 304.39,
+        "entry": 313.85,
+        "stop": 300.97,
+        "stopPct": 4.1
+      },
+      {
+        "symbol": "FN",
+        "name": "Fabrinet",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 90,
+        "close": 335.39,
+        "entry": 330.19,
+        "stop": 346.59,
+        "stopPct": 4.97
+      },
+      {
+        "symbol": "GTLB",
+        "name": "GitLab Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 89,
+        "close": 54.32,
+        "entry": 55.46,
+        "stop": 53.23,
+        "stopPct": 4.02
+      },
+      {
+        "symbol": "COHR",
+        "name": "Coherent Corp.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 89,
+        "close": 244.52,
+        "entry": 241.06,
+        "stop": 254.02,
+        "stopPct": 5.38
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 86,
+        "close": 39.41,
+        "entry": 41.27,
+        "stop": 39.05,
+        "stopPct": 5.38
+      },
+      {
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
+        "strategy": "LUK_SHORT_50EMA",
+        "side": "SHORT",
+        "score": 82,
+        "close": 14.23,
+        "entry": 14.1,
+        "stop": 14.87,
+        "stopPct": 5.46
+      }
+    ]
   }
 ]

@@ -1983,17 +1983,6 @@
     "date": "2026-12-31",
     "picks": [
       {
-        "symbol": "RMBS",
-        "name": "Rambus, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 92.99,
-        "entry": 93.36,
-        "stop": 91.32,
-        "stopPct": 2.19
-      },
-      {
         "symbol": "APP",
         "name": "Applovin Corporation",
         "strategy": "LUK_PULLBACK",
@@ -2003,6 +1992,17 @@
         "entry": 496.07,
         "stop": 480.53,
         "stopPct": 3.13
+      },
+      {
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 92.99,
+        "entry": 93.38,
+        "stop": 91.27,
+        "stopPct": 2.26
       },
       {
         "symbol": "MPWR",
@@ -2066,20 +2066,9 @@
         "side": "LONG",
         "score": 93,
         "close": 39.29,
-        "entry": 40.08,
+        "entry": 40.11,
         "stop": 38.54,
-        "stopPct": 3.84
-      },
-      {
-        "symbol": "TTD",
-        "name": "The Trade Desk, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 92,
-        "close": 14.53,
-        "entry": 14.58,
-        "stop": 13.94,
-        "stopPct": 4.39
+        "stopPct": 3.91
       },
       {
         "symbol": "AXON",
@@ -2091,6 +2080,17 @@
         "entry": 432.43,
         "stop": 414.22,
         "stopPct": 4.21
+      },
+      {
+        "symbol": "ZS",
+        "name": "Zscaler, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 301.12,
+        "entry": 310.89,
+        "stop": 295.72,
+        "stopPct": 4.88
       },
       {
         "symbol": "COHR",
@@ -2111,8 +2111,8 @@
         "score": 82,
         "close": 31.92,
         "entry": 31.52,
-        "stop": 32.73,
-        "stopPct": 3.84
+        "stop": 32.75,
+        "stopPct": 3.9
       },
       {
         "symbol": "RIOT",

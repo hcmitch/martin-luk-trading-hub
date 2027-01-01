@@ -2071,17 +2071,6 @@
         "stopPct": 3.91
       },
       {
-        "symbol": "AXON",
-        "name": "Axon Enterprise, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 92,
-        "close": 423.08,
-        "entry": 432.43,
-        "stop": 414.22,
-        "stopPct": 4.21
-      },
-      {
         "symbol": "ZS",
         "name": "Zscaler, Inc.",
         "strategy": "LUK_PULLBACK",
@@ -2091,6 +2080,17 @@
         "entry": 310.89,
         "stop": 295.72,
         "stopPct": 4.88
+      },
+      {
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 14.53,
+        "entry": 14.58,
+        "stop": 13.94,
+        "stopPct": 4.39
       },
       {
         "symbol": "COHR",

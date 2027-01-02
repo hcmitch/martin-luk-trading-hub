@@ -1790,5 +1790,21 @@
     "stop": 208.94,
     "stopPct": 4.69,
     "reason": "沿 10/20 SMA 緊密橫盤蓄勢（RS 97，3M +20%），波幅收縮至平日 59%，貼近突破位。"
+  },
+  {
+    "id": "2026-12-31_RBLX_QULLA_BREAKOUT",
+    "pickDate": "2026-12-31",
+    "symbol": "RBLX",
+    "name": "Roblox Corporation",
+    "strategy": "QULLA_BREAKOUT",
+    "side": "LONG",
+    "score": 94,
+    "pickClose": 78.7,
+    "adr": 4.7,
+    "rs": 98,
+    "entry": 80.2,
+    "stop": 77.13,
+    "stopPct": 3.83,
+    "reason": "沿 10/20 SMA 緊密橫盤蓄勢（RS 98，3M +83%），波幅收縮至平日 56%，貼近突破位。"
   }
 ]

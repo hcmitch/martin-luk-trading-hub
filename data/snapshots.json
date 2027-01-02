@@ -1983,17 +1983,6 @@
     "date": "2026-12-31",
     "picks": [
       {
-        "symbol": "RMBS",
-        "name": "Rambus, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 99,
-        "close": 92.99,
-        "entry": 93.38,
-        "stop": 91.27,
-        "stopPct": 2.26
-      },
-      {
         "symbol": "APP",
         "name": "Applovin Corporation",
         "strategy": "LUK_PULLBACK",
@@ -2003,6 +1992,17 @@
         "entry": 496.07,
         "stop": 480.53,
         "stopPct": 3.13
+      },
+      {
+        "symbol": "RMBS",
+        "name": "Rambus, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 99,
+        "close": 92.99,
+        "entry": 93.38,
+        "stop": 91.27,
+        "stopPct": 2.26
       },
       {
         "symbol": "MPWR",
@@ -2038,17 +2038,6 @@
         "stopPct": 2.34
       },
       {
-        "symbol": "FTNT",
-        "name": "Fortinet, Inc.",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 213.67,
-        "entry": 219.22,
-        "stop": 208.94,
-        "stopPct": 4.69
-      },
-      {
         "symbol": "RBLX",
         "name": "Roblox Corporation",
         "strategy": "QULLA_BREAKOUT",
@@ -2058,6 +2047,17 @@
         "entry": 80.2,
         "stop": 77.13,
         "stopPct": 3.83
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 213.67,
+        "entry": 219.22,
+        "stop": 208.94,
+        "stopPct": 4.69
       },
       {
         "symbol": "S",
@@ -2082,15 +2082,15 @@
         "stopPct": 4.21
       },
       {
-        "symbol": "ZS",
-        "name": "Zscaler, Inc.",
+        "symbol": "TTD",
+        "name": "The Trade Desk, Inc.",
         "strategy": "LUK_PULLBACK",
         "side": "LONG",
         "score": 92,
-        "close": 301.12,
-        "entry": 310.89,
-        "stop": 295.72,
-        "stopPct": 4.88
+        "close": 14.53,
+        "entry": 14.58,
+        "stop": 13.94,
+        "stopPct": 4.39
       },
       {
         "symbol": "COHR",

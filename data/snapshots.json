@@ -2038,17 +2038,6 @@
         "stopPct": 2.34
       },
       {
-        "symbol": "RBLX",
-        "name": "Roblox Corporation",
-        "strategy": "QULLA_BREAKOUT",
-        "side": "LONG",
-        "score": 94,
-        "close": 78.7,
-        "entry": 80.2,
-        "stop": 77.13,
-        "stopPct": 3.83
-      },
-      {
         "symbol": "FTNT",
         "name": "Fortinet, Inc.",
         "strategy": "QULLA_BREAKOUT",
@@ -2058,6 +2047,17 @@
         "entry": 219.22,
         "stop": 208.94,
         "stopPct": 4.69
+      },
+      {
+        "symbol": "RBLX",
+        "name": "Roblox Corporation",
+        "strategy": "QULLA_BREAKOUT",
+        "side": "LONG",
+        "score": 94,
+        "close": 78.7,
+        "entry": 80.2,
+        "stop": 77.13,
+        "stopPct": 3.83
       },
       {
         "symbol": "S",
@@ -2071,17 +2071,6 @@
         "stopPct": 3.91
       },
       {
-        "symbol": "AXON",
-        "name": "Axon Enterprise, Inc.",
-        "strategy": "LUK_PULLBACK",
-        "side": "LONG",
-        "score": 92,
-        "close": 423.08,
-        "entry": 432.43,
-        "stop": 414.22,
-        "stopPct": 4.21
-      },
-      {
         "symbol": "TTD",
         "name": "The Trade Desk, Inc.",
         "strategy": "LUK_PULLBACK",
@@ -2091,6 +2080,17 @@
         "entry": 14.58,
         "stop": 13.94,
         "stopPct": 4.39
+      },
+      {
+        "symbol": "AXON",
+        "name": "Axon Enterprise, Inc.",
+        "strategy": "LUK_PULLBACK",
+        "side": "LONG",
+        "score": 92,
+        "close": 423.08,
+        "entry": 432.43,
+        "stop": 414.22,
+        "stopPct": 4.21
       },
       {
         "symbol": "COHR",
